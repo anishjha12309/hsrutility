@@ -401,7 +401,7 @@ const passbookFeatures = {
   },
   export: {
     title: 'Export your passbook',
-    body: 'Share your passbook as a PDF or a CSV file whenever you need it.',
+    body: 'Share your passbook as a PDF file whenever you need it.',
   },
   referral: {
     title: 'Refer & Earn',
