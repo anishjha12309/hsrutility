@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { APP_ICONS } from '../lib/media';
+import { appIcon } from '../lib/media';
 import type { AppFact } from '../lib/site';
 
 /**
@@ -20,10 +20,10 @@ interface Props {
 }
 
 const { app, size = 96, glow = false, class: className = '' } = Astro.props;
-const src = APP_ICONS[app.slug];
+const src = appIcon(app.icon);
 ---
 
-<div
+{src && <div
   class:list={['icon-wrap', glow && 'has-glow', className]}
   style={`--icon-size:${size}px; --icon-hue:${app.hue};`}
   data-float={glow ? '' : undefined}
@@ -38,7 +38,7 @@ const src = APP_ICONS[app.slug];
     decoding="async"
     class="icon"
   />
-</div>
+</div>}
 
 <style>
   .icon-wrap {

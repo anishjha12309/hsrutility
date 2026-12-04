@@ -28,7 +28,7 @@ const {
   scope,
 } = Astro.props;
 
-// An app with its own share card uses it on every page of its sub-site.
+// A sub-site may omit the card until it has its own artwork.
 const shareImage = image ?? scope?.ogImage ?? '/og.png';
 
 const fullTitle = `${title} | HSR Utility`;
@@ -36,7 +36,7 @@ const fullTitle = `${title} | HSR Utility`;
 // Astro.site comes from `site` in astro.config.mjs. Both of these resolve to absolute
 // URLs — required for canonical and og:image (a relative og:image is ignored by scrapers).
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const socialImageURL = new URL(shareImage, Astro.site);
+const socialImageURL = shareImage && new URL(shareImage, Astro.site);
 
 // Named apps in the alt text follow the scope. On /pakiza/* it must not say Arul.
 const imageAlt = scope?.ogImage && !image
@@ -120,26 +120,28 @@ const imageAlt = scope?.ogImage && !image
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:image" content={socialImageURL} />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content={imageAlt}
-    />
+    {socialImageURL && (
+      <>
+        <meta property="og:image" content={socialImageURL} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={imageAlt} />
+      </>
+    )}
     <meta property="og:locale" content="en_US" />
 
     {/* X never migrated off the twitter:* namespace; without an explicit card type
         it renders a small thumbnail instead of the large one. */}
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content={socialImageURL ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={socialImageURL} />
-    <meta
-      name="twitter:image:alt"
-      content={imageAlt}
-    />
+    {socialImageURL && (
+      <>
+        <meta name="twitter:image" content={socialImageURL} />
+        <meta name="twitter:image:alt" content={imageAlt} />
+      </>
+    )}
 
     {/*
       is:inline is explicit here: these are data blocks, not code to bundle.

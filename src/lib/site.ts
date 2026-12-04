@@ -127,9 +127,10 @@ export interface AppFact {
   cancelPath: string;
   /**
    * The app's own 1200x630 share card in public/, used by every page under /<slug>/.
-   * Without it those pages share the studio card (/og.png).
+   * Without it those pages share the studio card (/og.png). Use false to omit
+   * the card while app-specific artwork is unavailable.
    */
-  ogImage?: string;
+  ogImage?: string | false;
   /**
    * Only the wallpaper apps have this: it feeds the shared legal templates in
    * src/pages/[app]/. An app without it (Daily Passbook, a money app) writes its own
@@ -226,6 +227,7 @@ export const TRIAL_DAYS = 1;
 export const MANDATE_VERIFY_AMOUNT = '₹2';
 
 export const PAYMENT_PROVIDER = 'PhonePe';
+export const SHARED_MESSAGE_RETENTION_DAYS = 90;
 
 /**
  * The freemium line, worded identically wherever it appears.
@@ -388,6 +390,33 @@ export const ARUL: AppFact = {
 };
 
 
+const passbookFeatures = {
+  passbook: {
+    title: 'One passbook',
+    body: 'Every debit and credit from your bank messages, grouped by account, with search and dates. Nothing to type in.',
+  },
+  voice: {
+    title: 'Hear every debit and credit',
+    body: 'Each debit or credit is announced as it happens, in your chosen voice language. It works even when your phone is on Do Not Disturb, and you can turn it off.',
+  },
+  export: {
+    title: 'Export your passbook',
+    body: 'Share your passbook as a PDF or a CSV file whenever you need it.',
+  },
+  referral: {
+    title: 'Refer & Earn',
+    body: 'Invite friends and get 30 days of premium free for each friend who subscribes.',
+  },
+  languages: {
+    title: 'Ten languages',
+    body: 'English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Punjabi.',
+  },
+  privacy: {
+    title: 'Your history stays on your phone',
+    body: 'Reading, parsing and your payment history stay on your phone, and the app has no ads. Personal messages are ignored, and one-time passcode messages are never sent.',
+  },
+};
+
 export const DAILYPASSBOOK: AppFact = {
   slug: 'dailypassbook',
   name: 'Daily Passbook',
@@ -411,10 +440,7 @@ export const DAILYPASSBOOK: AppFact = {
   featuresHeading: 'Every payment, accounted for.',
   chips: ['10 languages', 'No ads', 'History stays on your phone'],
   features: [
-    {
-      title: 'One passbook',
-      body: 'Every debit and credit from your bank messages, grouped by account, with search and dates. Nothing to type in.',
-    },
+    passbookFeatures.passbook,
     {
       title: 'Autopays and EMIs',
       body: 'Your UPI autopay mandates, EMIs and subscriptions in one place, each with its due date.',
@@ -423,26 +449,11 @@ export const DAILYPASSBOOK: AppFact = {
       title: 'Reminders before every due date',
       body: 'Alerts before autopay, EMI and bill due dates, including the reminder messages your bank sends — so a payment never surprises you.',
     },
-    {
-      title: 'Hear every debit and credit',
-      body: 'Each debit or credit is announced as it happens, in your chosen voice language. It works even when your phone is on Do Not Disturb, and you can turn it off.',
-    },
-    {
-      title: 'Export your passbook',
-      body: 'Share your passbook as a PDF or a CSV file whenever you need it.',
-    },
-    {
-      title: 'Refer & Earn',
-      body: 'Invite friends and get 30 days of premium free for each friend who subscribes.',
-    },
-    {
-      title: 'Ten languages',
-      body: 'English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Punjabi.',
-    },
-    {
-      title: 'Your history stays on your phone',
-      body: 'Reading, parsing and your payment history stay on your phone, and the app has no ads. Personal messages are ignored, and one-time passcode messages are never sent.',
-    },
+    passbookFeatures.voice,
+    passbookFeatures.export,
+    passbookFeatures.referral,
+    passbookFeatures.languages,
+    passbookFeatures.privacy,
   ],
   pricing: {
     heading: 'A plan, from day one',
@@ -485,7 +496,36 @@ export const DAILYPASSBOOK: AppFact = {
   ],
 };
 
-export const APPS: AppFact[] = [ARUL, DAILYPASSBOOK];
+const passbookCloneSlug = 'alertpassbook';
+const passbookCloneName = 'AlertPassbook';
+const passbookClonePackageId = 'com.hsrutility.alertpassbook';
+
+export const PASSBOOK_CLONE: AppFact = {
+  slug: passbookCloneSlug,
+  name: passbookCloneName,
+  category: DAILYPASSBOOK.category,
+  applicationCategory: DAILYPASSBOOK.applicationCategory,
+  packageId: passbookClonePackageId,
+  tagline: DAILYPASSBOOK.tagline,
+  description: `${passbookCloneName} is an Android app that builds a passbook of your bank debits and credits from the transaction messages on your phone, and can announce each debit or credit in your chosen voice language.`,
+  status: 'coming-soon',
+  statusLabel: 'Coming soon to Google Play',
+  playUrl: `https://play.google.com/store/apps/details?id=${passbookClonePackageId}`,
+  icon: `${passbookCloneSlug}.png`,
+  iconAlt: `${passbookCloneName} app icon`,
+  hue: DAILYPASSBOOK.hue,
+  featuresHeading: DAILYPASSBOOK.featuresHeading,
+  chips: DAILYPASSBOOK.chips,
+  features: Object.values(passbookFeatures),
+  pricing: DAILYPASSBOOK.pricing,
+  deletePath: DAILYPASSBOOK.deletePath,
+  cancelPath: DAILYPASSBOOK.cancelPath,
+  // The existing app's promotional art depicts its own branding and features.
+  shots: [],
+  ogImage: false,
+};
+
+export const APPS: AppFact[] = [ARUL, DAILYPASSBOOK, PASSBOOK_CLONE];
 
 /* ── Copy helpers ─────────────────────────────────────────────────────────────
    Everything that would otherwise bake the app count into a sentence. */

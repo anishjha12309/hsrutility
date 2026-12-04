@@ -1,56 +1,41 @@
 # HSR Utility
 
-> HSR Utility is an indie Android studio building carefully crafted wallpaper,
-> ringtone and money-management apps for specific audiences. Its apps are Arul (South
-> Indian wallpapers, live on Google Play) and Daily Passbook (a passbook of bank payments with autopay and EMI
-> reminders, live on Google Play). The studio itself has no religious affiliation.
+> HSR Utility is an indie Android studio making wallpaper, ringtone and money-management apps for specific audiences. Its apps are Arul, Daily Passbook, and AlertPassbook. The studio itself has no religious affiliation.
 
 ## Key facts
 
 - **Studio:** HSR Utility. Indie Android studio, founded 2026. HSR Utility is the brand
-  name; the registered company behind it is **HSR Utility Apps Private Limited**, A3002,
-  Adonia Hiranandani, Garden, South AvenuePowai, Mumbai, Mumbai, Mumbai, Maharashtra,
-  400076, India.
+  name, and the registered company behind it is **HSR Utility Apps Private Limited**,
+  A3002, Adonia Hiranandani, Garden, South AvenuePowai, Mumbai, Mumbai, Mumbai, Maharashtra, 400076, India.
 - **Apps** — all Android-only (Arul built with Flutter, Daily Passbook native Kotlin):
-  - **Arul** — South Indian wallpapers. Shorts-style feed of static and live wallpapers,
-    category browse, ringtones, and upload-your-own-wallpaper submissions.
-    **Status: live on Google Play** —
-    https://play.google.com/store/apps/details?id=com.hsrutility.arul
-  - **Daily Passbook** — SMS-based money management. Builds a passbook of bank debits and
-    credits from the transaction messages on the phone, tracks UPI autopays, EMIs,
-    subscriptions and bills with their due dates, reminds before each is due, and can
-    announce each debit or credit aloud in a chosen voice language (even on Do Not
-    Disturb). CSV export of the passbook, Refer & Earn. 10 languages (English, Hindi, Bengali, Tamil,
-    Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi). No ads; reading, parsing
-    and payment history stay on the phone. Made by UtilityVerse; not a bank, moves no
-    money, gives no financial advice.
-    **Status: live on Google Play** —
-    https://play.google.com/store/apps/details?id=app.awaazpay.android
+  - **Arul** — South Indian wallpapers. Shorts-style feed of static and live wallpapers, category browse, ringtones, and upload-your-own-wallpaper submissions.
+    **Status: Live on Google Play** — https://play.google.com/store/apps/details?id=com.hsrutility.arul
+  - **Daily Passbook** — Daily Passbook is an Android app that builds a passbook of your bank debits and credits from the transaction messages on your phone, tracks your UPI autopays and EMIs, and reminds you before each one is due. It tracks subscriptions and bills as well, and can announce each debit or credit aloud in a chosen voice language, even on Do Not Disturb. It is not a bank, moves no money, and gives no financial advice. Share your passbook as a PDF or a CSV file whenever you need it. Invite friends and get 30 days of premium free for each friend who subscribes. English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Punjabi. Reading, parsing and your payment history stay on your phone, and the app has no ads. Personal messages are ignored, and one-time passcode messages are never sent.
+    **Status: Live on Google Play** — https://play.google.com/store/apps/details?id=app.awaazpay.android
+  - **AlertPassbook** — AlertPassbook is an Android app that builds a passbook of your bank debits and credits from the transaction messages on your phone, and can announce each debit or credit in your chosen voice language. Share your passbook as a PDF or a CSV file whenever you need it. Invite friends and get 30 days of premium free for each friend who subscribes. English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Punjabi. Reading, parsing and your payment history stay on your phone, and the app has no ads. Personal messages are ignored, and one-time passcode messages are never sent.
+    **Status: Coming soon to Google Play** — https://play.google.com/store/apps/details?id=com.hsrutility.alertpassbook
 - **Model (Arul):** browsing and previewing is always free. Applying wallpapers, setting
-  ringtones and sharing are premium — ₹199/month, billed via a PhonePe UPI Autopay
-  mandate rather than Google Play billing. New accounts get a one-day free trial;
-  approving the mandate takes a ₹2 verification debit that the bank reverses
-  automatically. **Payments already taken are strictly non-refundable**; cancelling
+  ringtones and sharing are premium — ₹199/month, billed via a PhonePe UPI AutoPay
+  mandate rather than Google Play billing. New accounts get a one-day free trial.
+  Approving the mandate takes a ₹2 verification debit that the bank reverses
+  automatically. **Payments already taken are strictly non-refundable**. Cancelling
   is instant from inside the app and stops all future charges.
-- **Model (Daily Passbook):** a plan is required. ₹2 for a one-day trial (the ₹2 is refunded),
-  then ₹199/month by PhonePe UPI AutoPay, not Google Play billing. One trial per phone
-  number. Cancel any time in the app (Settings → Premium → Cancel Plan).
-  Payments already taken are not refunded; failed, duplicate or wrong debits are.
-- **Sign-in:** Arul uses Google Sign-In (name, email, profile photo). Daily Passbook uses
-  Truecaller, or a phone number and a one-time code. No password in either app.
-- **Account deletion:** instant from inside any app (Arul: Settings → Delete
-  account; Daily Passbook: Settings → Need Help → Delete Account); email
-  support@hsrutility.com as a fallback if the app is already uninstalled (for Daily Passbook,
-  with the phone number the account signed in with).
+- **Model (Daily Passbook and AlertPassbook):** A plan is required to use the app, and you sign in with Truecaller or your phone number. Start with a 1-day trial for ₹2 — the ₹2 is refunded — then ₹199 a month by UPI AutoPay through PhonePe. Cancel any time in the app. This is not Google Play billing.
+  One trial per phone number. Cancel in the app (Settings → Premium → Cancel Plan).
+  Payments already taken are not refunded. Failed, duplicate or wrong debits are.
+- **Sign-in:** Arul uses Google Sign-In (name, email, profile photo). Daily Passbook and AlertPassbook use
+  Truecaller or a phone number and a one-time code. No password is required.
+- **Account deletion:** instant from inside any app (Arul: Settings → Delete account,
+  Daily Passbook and AlertPassbook: Settings → Need Help → Delete Account). Email support@hsrutility.com
+  as a fallback if the app is uninstalled (for the money apps, include the
+  phone number you signed in with).
 - **Contact:** support@hsrutility.com — replies within 48 hours. Support is email-only.
 - **This website:** no analytics, no cookies, no third-party requests of any kind.
 
 ## Pages
 
-Each app is a self-contained sub-site. Its pages describe that app alone and link
-only to that app's other pages; the apps are documented separately and deliberately
-do not cross-reference one another. This home page and llms.txt are the only places
-the apps are listed together.
+Each app is a self-contained sub-site. Its pages describe that app alone, link only
+to its own site pages, and do not cross-reference the other apps.
 
 - [Home](https://hsrutility.com/): HSR Utility and its apps — positioning and overview.
 - [Support & FAQ](https://hsrutility.com/support): Questions about content, pricing, sign-in, Android support, and reporting bugs.
@@ -60,12 +45,12 @@ the apps are listed together.
 
 - [Privacy Policy](https://hsrutility.com/privacy-policy/): The website collects nothing — no analytics, no cookies, no third-party requests.
 - [Terms & Conditions](https://hsrutility.com/terms/): Permitted use, intellectual property, third-party links, liability.
-- [Cookie Policy](https://hsrutility.com/cookie-policy/): No cookies are set; one local-storage key holds the theme preference.
+- [Cookie Policy](https://hsrutility.com/cookie-policy/): No cookies are set. One local-storage key holds the theme preference.
 - [Refund Policy](https://hsrutility.com/refund-policy/): The studio-wide no-refund position and how to cancel.
 
 ### Arul
 
-- [Arul](https://hsrutility.com/arul): Features, screens and Google Play link for the South Indian wallpapers app.
+- [Arul](https://hsrutility.com/arul/): Features, screenshots and Google Play link.
 - [Privacy Policy](https://hsrutility.com/arul/privacy-policy/)
 - [Terms & Conditions](https://hsrutility.com/arul/terms/)
 - [Refund Policy](https://hsrutility.com/arul/refund-policy/)
@@ -73,8 +58,16 @@ the apps are listed together.
 
 ### Daily Passbook
 
-- [Daily Passbook](https://hsrutility.com/dailypassbook): Features, screens, pricing and Google Play link for the money-management app.
+- [Daily Passbook](https://hsrutility.com/dailypassbook/): Features, screenshots and Google Play link.
 - [Privacy Policy](https://hsrutility.com/dailypassbook/privacy-policy/)
 - [Terms & Conditions](https://hsrutility.com/dailypassbook/terms/)
 - [Refund Policy](https://hsrutility.com/dailypassbook/refund-policy/)
 - [How to Delete Your Account](https://hsrutility.com/dailypassbook/how-to-delete-account/)
+
+### AlertPassbook
+
+- [AlertPassbook](https://hsrutility.com/alertpassbook/): Features, pricing and Google Play link.
+- [Privacy Policy](https://hsrutility.com/alertpassbook/privacy-policy/)
+- [Terms & Conditions](https://hsrutility.com/alertpassbook/terms/)
+- [Refund Policy](https://hsrutility.com/alertpassbook/refund-policy/)
+- [How to Delete Your Account](https://hsrutility.com/alertpassbook/how-to-delete-account/)

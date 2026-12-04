@@ -14,7 +14,7 @@ import {
 } from '../../lib/schema';
 
 /**
- * Two pages, one template. Adding a third app is a change to lib/site.ts alone.
+ * One landing page per app in lib/site.ts.
  *
  * This is the root of the app's own sub-site: everything below it — the nav, the
  * footer, the closing slab's legal links — stays inside /{slug}/. The page does not
@@ -118,16 +118,18 @@ const structuredData = [
   </div>
 
   {/* ── Gallery ──────────────────────────────────────────────────────────── */}
-  <div class="shell section shots-section">
-    <header class="shots-head reveal">
-      <p class="eyebrow">Screens</p>
-      <h2 class="display-3">See it before you install it.</h2>
-    </header>
+  {app.shots.length > 0 && (
+    <div class="shell section shots-section">
+      <header class="shots-head reveal">
+        <p class="eyebrow">Screens</p>
+        <h2 class="display-3">See it before you install it.</h2>
+      </header>
 
-    <div class="reveal">
-      <Gallery app={app} />
+      <div class="reveal">
+        <Gallery app={app} />
+      </div>
     </div>
-  </div>
+  )}
 
   {/* ── Pricing + legal — a blue slab to close. ──────────────────────────── */}
   <div class="shell">

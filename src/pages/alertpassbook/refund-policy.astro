@@ -1,0 +1,114 @@
+---
+import DocLayout from '../../layouts/DocLayout.astro';
+import Email from '../../components/Email.astro';
+import LegalContact from '../../components/LegalContact.astro';
+import LegalFootLinks from '../../components/LegalFootLinks.astro';
+import { PASSBOOK_CLONE, LEGAL_NAME, MANDATE_VERIFY_AMOUNT, MONTHLY_PRICE, PAYMENT_PROVIDER, legalPath } from '../../lib/site';
+import { organizationSchema, websiteSchema, breadcrumbSchema, webPageSchema } from '../../lib/schema';
+
+const app = PASSBOOK_CLONE;
+const lastUpdated = 'November 2026';
+
+const description = `Refund policy for ${app.name}: the plan, the ${MANDATE_VERIFY_AMOUNT} trial, how to cancel, no refunds for payments already taken, and what happens with failed, duplicate or wrong debits.`;
+
+const structuredData = [
+  organizationSchema,
+  websiteSchema,
+  breadcrumbSchema([{ name: app.name, path: `/${app.slug}` }, { name: 'Refund Policy' }]),
+  webPageSchema({
+    path: legalPath(app, 'refund-policy'),
+    name: `Refund Policy — ${app.name} | HSR Utility`,
+    description,
+  }),
+];
+---
+
+<DocLayout
+  title={`Refund Policy — ${app.name}`}
+  heading="Refund Policy"
+  eyebrow={`${app.name} — legal`}
+  description={description}
+  lastUpdated={lastUpdated}
+  structuredData={structuredData}
+  scope={app}
+>
+  <section>
+    <p>
+      <strong>{app.name}</strong> (package <code>{app.packageId}</code>) is run by
+      <strong>{LEGAL_NAME}</strong> — HSR UTILITY APPS PVT LTD, the name you see in your UPI app.
+      Please read this before you start the trial.
+    </p>
+  </section>
+
+  <section>
+    <h2 id="plan">1. The Plan</h2>
+    <p>
+      {app.name} needs an active plan. You sign in with Truecaller or your phone number and start with a one-day trial. After
+      the trial the plan is <strong>{MONTHLY_PRICE} a month</strong> and renews until you cancel. You pay by a UPI
+      AutoPay mandate that you approve in your own UPI app, set up through {PAYMENT_PROVIDER}. The mandate allows
+      up to {MONTHLY_PRICE} a month.
+    </p>
+    <div class="doc-card">
+      <p class="doc-card-title">UPI AutoPay, not the Google Play Store</p>
+      <p>It is not a Google Play purchase.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="trial">2. The {MANDATE_VERIFY_AMOUNT} Trial</h2>
+    <div class="doc-card">
+      <p class="doc-card-title">The {MANDATE_VERIFY_AMOUNT} is a bank verification, not a charge</p>
+      <p>
+        The trial starts with a {MANDATE_VERIFY_AMOUNT} debit. It is a bank verification, not a charge. The {MANDATE_VERIFY_AMOUNT} is reversed
+        (refunded). If it has not come back after a few working days, email us at <Email />. There is
+        one trial for each phone number.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="cancel">3. How to Cancel</h2>
+    <p>
+      Cancel any time. In the app, go to Settings → Premium → Cancel Plan, or Settings → Need Help? →
+      Manage Subscription. Or cancel in your UPI app. Cancel before the trial
+      ends and {MONTHLY_PRICE} is never taken. After you cancel there are no more debits. Your access continues
+      to the end of the period you have already paid for.
+    </p>
+  </section>
+
+  <section>
+    <h2 id="no-refunds">4. No Refunds for Payments Already Taken</h2>
+    <p>
+      <strong>A {MONTHLY_PRICE} payment that has been taken is not refunded.</strong> There is no refund for a
+      month that has started, for part of a month, or for forgetting to cancel before a renewal.
+    </p>
+  </section>
+
+  <section>
+    <h2 id="errors">5. Failed, Duplicate or Wrong Debits</h2>
+    <p>
+      If a debit failed but money left your account, or you were charged twice, charged after you
+      cancelled, or charged a different amount, we refund it. Email <Email /> with the date and the
+      amount. We will fix anything that was our error.
+    </p>
+  </section>
+
+  <section>
+    <h2 id="delete">6. Deleting Your Account</h2>
+    <p>
+      Deleting your account in the app cancels your plan first, so there are no more debits. Premium
+      ends at once, and the rest of the paid period is lost.
+      <a href={legalPath(app, 'how-to-delete-account')}>How to delete your account</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2 id="contact">7. Contact</h2>
+    <LegalContact app={app} intro="Questions about this policy, a debit, or cancelling:" />
+    <p style="margin-top:1rem">
+      See also the <a href={legalPath(app, 'terms')}>terms of use</a>.
+    </p>
+  </section>
+
+  <LegalFootLinks app={app} current="refund-policy" />
+</DocLayout>

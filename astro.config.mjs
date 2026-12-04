@@ -1,13 +1,31 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import { LEGAL_DOCS, PASSBOOK_CLONE, legalPath } from './src/lib/site.ts';
+
+const placeholderLegalRoutes = {
+  name: 'placeholder-legal-routes',
+  hooks: {
+    'astro:config:setup': ({ injectRoute }) => {
+      // Astro skips underscore-prefixed directories in src/pages. Register the
+      // literal placeholder URLs until a normal slug allows filesystem routing.
+      if (!PASSBOOK_CLONE.slug.startsWith('_')) return;
+      for (const doc of LEGAL_DOCS) {
+        injectRoute({
+          pattern: legalPath(PASSBOOK_CLONE, doc).slice(0, -1),
+          entrypoint: new URL(`./src/pages/${PASSBOOK_CLONE.slug}/${doc.slug}.astro`, import.meta.url),
+        });
+      }
+    },
+  },
+};
 
 export default defineConfig({
   // Canonical origin. Required by @astrojs/sitemap and by the canonical/OG tags in
   // Layout.astro — without it, Astro.site is undefined and both break.
   site: 'https://hsrutility.com',
 
-  integrations: [sitemap()],
+  integrations: [placeholderLegalRoutes, sitemap()],
 
   // /privacy was the studio-wide policy until 2026-08-20, when each app got its own
   // and this slug was re-scoped to /privacy-policy for the website. Every already
