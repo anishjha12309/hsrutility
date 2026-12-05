@@ -3,11 +3,11 @@ import DocLayout from '../../layouts/DocLayout.astro';
 import Email from '../../components/Email.astro';
 import LegalContact from '../../components/LegalContact.astro';
 import LegalFootLinks from '../../components/LegalFootLinks.astro';
-import { PASSBOOK_CLONE, LEGAL_NAME, MANDATE_VERIFY_AMOUNT, MONTHLY_PRICE, PAYMENT_PROVIDER, SHARED_MESSAGE_RETENTION_DAYS, legalPath } from '../../lib/site';
+import { PASSBOOK_CLONE, LEGAL_NAME, MANDATE_VERIFY_AMOUNT, MONTHLY_PRICE, PAYMENT_PROVIDER, SHARED_MESSAGE_RETENTION_DAYS, SUPPORT_EMAIL, legalPath } from '../../lib/site';
 import { organizationSchema, websiteSchema, breadcrumbSchema, webPageSchema } from '../../lib/schema';
 
 const app = PASSBOOK_CLONE;
-const lastUpdated = 'November 2026';
+const lastUpdated = '5 December 2026';
 
 const description = `Privacy policy for ${app.name}: what stays on your phone, what the app sends to our server, payments, analytics, masking, how long data is kept, and how to delete your account.`;
 
@@ -26,15 +26,15 @@ const structuredData = [
 const sent = [
   {
     title: 'Sign-in',
-    body: 'You sign in with Truecaller, or with your phone number and a one-time code. We keep your phone number and, with Truecaller, the name it gives us.',
+    body: 'You sign in with Truecaller, or with your phone number and an OTP. We keep your phone number and, with Truecaller, the name Truecaller gives us. For a phone-number code, we send your number to MSG91. If OTPLESS is enabled, it may verify your number using your mobile network or a one-time code and receive device and network details for fraud checks. Neither provider sees your bank messages.',
   },
   {
     title: 'Device',
     body: 'Phone maker and model, Android version, app version, app language and a random install id (stored only as a hash).',
   },
   {
-    title: 'Masked money and bill messages, shared from sign-in',
-    body: 'Masked copies of your money and bill messages, from banks and from other businesses, are shared with us, including messages the app could only read as a best guess. We use them only to improve how the app reads messages, and never sell them. This includes messages the app does not show in your passbook, such as a failed payment or a notice. Messages with a code, PIN or password are never sent. For each message: the sender id, a masked copy of the text, what the app understood it to be and whether it was spoken, in which language and when, or why not. Also the bank, amount and balance the app read, the reference number and the account’s last 4 digits when the message has them, whether the message came in live or was found by a scan of older messages, your phone’s maker, model and Android version, its state when the message came (battery and charging, sound mode, alarm volume and its maximum, screen on or off, power saver, battery optimisation), and how many milliseconds each step took.',
+    title: 'Masked money messages, shared from sign-in',
+    body: 'Masked copies of your money messages, from banks and from other businesses, are shared with us, including messages the app could only read as a best guess. We use them only to improve how the app reads messages, and never sell them. This includes messages the app does not show in your passbook, such as a failed payment or a notice. Messages with a code, PIN or password are never sent. For each message: the sender id, a masked copy of the text, what the app understood it to be and whether it was spoken, in which language and when, or why not. Also the bank, amount and balance the app read, the shape of the reference and account tail when present, whether the message came in live or was found by a scan of older messages, your phone’s maker, model and Android version, its state when the message came (battery and charging, sound mode, alarm volume and its maximum, screen on or off, power saver, battery optimisation), and how many milliseconds each step took.',
   },
   {
     title: 'Sharing status',
@@ -45,8 +45,8 @@ const sent = [
     body: `If you start the ${MANDATE_VERIFY_AMOUNT} trial or subscribe, the server keeps your subscription status, the ${PAYMENT_PROVIDER} mandate id, the order ids, the trial and renewal dates, how many monthly debits were taken and the amounts paid.`,
   },
   {
-    title: 'Refer & Earn',
-    body: "Your account has a referral code. If a friend signs up with your link, we record that they came from you and when your free days were added. We never read your contacts: the app opens your phone's share menu and you choose who to send the link to.",
+    title: 'Account identifiers',
+    body: 'The server keeps an account ID and a compatibility code for older app builds.',
   },
 ];
 
@@ -118,7 +118,7 @@ const retention = [
   <section>
     <h2 id="sign-in">1. Sign-in and a Plan</h2>
     <p>
-      Sign-in with Truecaller, or with your phone number and a one-time code, is required to use {app.name}. The app also needs an active plan: a running {MANDATE_VERIFY_AMOUNT}
+      Sign-in with Truecaller, or with your phone number and a one-time code (OTP), is required to use {app.name}. The app also needs an active plan: a running {MANDATE_VERIFY_AMOUNT}
       one-day trial or the {MONTHLY_PRICE} monthly plan. Without one, the app’s features do not work, but
       messages that arrive meanwhile are still read and kept on your phone. The
       <a href={legalPath(app, 'terms')}>terms</a> and the
@@ -129,8 +129,8 @@ const retention = [
   <section>
     <h2 id="on-device">2. What Stays on Your Phone</h2>
     <p>
-      The app reads your bank SMS and notifications on the phone to show and speak your bank debits and
-      credits. That reading, the parsing and your payment history stay on the phone. The app shows no ads.
+      The app reads bank transaction messages on your phone to build your Passbook and speak debits
+      and credits. Parsing and your transaction history stay on your phone. The app shows no ads.
     </p>
   </section>
 
@@ -148,7 +148,7 @@ const retention = [
     <h2 id="payments">4. Payments</h2>
     <p>
       Payments for the {MANDATE_VERIFY_AMOUNT} trial and the {MONTHLY_PRICE} monthly plan are handled by {PAYMENT_PROVIDER}, our payment
-      processor, through UPI Autopay.
+      processor, through UPI AutoPay.
     </p>
     <ul>{payments.map((item) => <li>{item}</li>)}</ul>
   </section>
@@ -166,9 +166,10 @@ const retention = [
       Each company keeps what it gets under its own retention rules.
     </p>
     <p>
-      This starts only after you agree at sign-in, and signing in is the agreement. There is no switch
-      for it: deleting your account stops it, and our server then deletes the three ids it kept. You
-      can also reset or delete your advertising ID in your phone’s Google settings.
+      Analytics start when you agree at sign-in. An anonymous first-open event can go to PostHog
+      before sign-in. There is no switch for it: deleting your account stops it, and our server then
+      deletes the three ids it kept. You can also reset or delete your advertising ID in your
+      phone’s Google settings.
     </p>
   </section>
 
@@ -176,12 +177,13 @@ const retention = [
     <h2 id="masking">6. What Is Masked, and What Is Never Sent</h2>
     <p>
       The phone masks phone numbers, account and reference digits, UPI ids and emails in the text and
-      the sender id before anything is sent, and the server checks again. The reference number and the
-      account’s last 4 digits the app read are sent beside the masked text, so a
-      message the app read wrongly can be traced. The full account number never leaves the phone. Names are masked when the
-      phone can spot them (your name, the payee, and names after words like “to” or “from”), so other
-      names can still appear. Amounts, dates and times stay. OTPs and messages from personal phone numbers
-      are never sent. Messages from other businesses are sent only when they are about money.
+      the sender id before anything is sent, and the server checks again. The app may send the
+      format of a transaction reference or account tail, such as “12 digits,” beside the masked text.
+      It does not send the digits in those fields. The full account number never leaves the phone.
+      Names are masked when the phone can spot them (your name, the payee, and names after words
+      like “to” or “from”), so other names can still appear. Amounts, dates and times stay. OTPs and
+      messages from personal phone numbers are never sent. Messages from other businesses are sent
+      only when they are about money.
     </p>
   </section>
 
@@ -222,8 +224,9 @@ const retention = [
     <h2 id="delete">10. How to Delete Your Account</h2>
     <p>
       In the app: Settings → Need Help → Delete Account. This cancels your plan first. Or without the
-      app, by email: see <a href={legalPath(app, 'how-to-delete-account')}>how to delete your
-      account</a>.
+      app, by email to {SUPPORT_EMAIL} with the subject “Delete my {app.name} account” and the phone
+      number you signed in with: see <a href={legalPath(app, 'how-to-delete-account')}>how to
+      delete your account</a>. In the app it is erased straight away; by email within 7 days.
     </p>
   </section>
 

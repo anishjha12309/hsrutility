@@ -14,8 +14,8 @@ import { organizationSchema, websiteSchema, breadcrumbSchema, webPageSchema } fr
  * Changes made in the port: support@ instead of admin@; in-app deletion leads and
  * email follows (the source lists email first; the site's Play-reviewed shape puts
  * the instant route first, same steps); the LegalContact block and the "Applies
- * to" row; legalPath() links. The email route only acts on a request sent from the
- * account's own address — keep that sentence.
+ * to" row; legalPath() links. For accounts that use phone sign-in, the email route
+ * requires the number used to sign in.
  */
 
 const app = DAILYPASSBOOK;
@@ -99,8 +99,8 @@ const deleted = [
     </ol>
 
     <p style="margin-top:1rem">
-      We delete the account and its data within 7 days and reply to confirm. We only act on a request
-      sent from the account’s own email address.
+      We delete the account and its data within 7 days and reply to confirm. For accounts that use
+      phone sign-in, we only act on requests that include the phone number you signed in with.
     </p>
 
     <p style="margin-top:1.75rem">

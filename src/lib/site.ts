@@ -403,10 +403,6 @@ const passbookFeatures = {
     title: 'Export your passbook',
     body: 'Share your passbook as a PDF file whenever you need it.',
   },
-  referral: {
-    title: 'Refer & Earn',
-    body: 'Invite friends and get 30 days of premium free for each friend who subscribes.',
-  },
   languages: {
     title: 'Ten languages',
     body: 'English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Punjabi.',
@@ -451,7 +447,6 @@ export const DAILYPASSBOOK: AppFact = {
     },
     passbookFeatures.voice,
     passbookFeatures.export,
-    passbookFeatures.referral,
     passbookFeatures.languages,
     passbookFeatures.privacy,
   ],

@@ -15,7 +15,7 @@ const appListings = APPS.map((app) => {
     : app === DAILYPASSBOOK
       ? `${app.description} It tracks subscriptions and bills as well, and can announce each debit or credit aloud in a chosen voice language, even on Do Not Disturb. It is not a bank, moves no money, and gives no financial advice.`
       : app.description;
-  const extras = app.legal ? '' : ` ${app.features.filter(({ title }) => ['Export your passbook', 'Refer & Earn', 'Ten languages', 'Your history stays on your phone'].includes(title)).map(({ body }) => body).join(' ')}`;
+  const extras = app.legal ? '' : ` ${app.features.filter(({ title }) => ['Export your passbook', 'Ten languages', 'Your history stays on your phone'].includes(title)).map(({ body }) => body).join(' ')}`;
   return `  - **${app.name}** — ${detail}${extras}\n    ${statusLine(app)}`;
 }).join('\n');
 

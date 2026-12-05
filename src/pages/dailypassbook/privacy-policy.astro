@@ -3,7 +3,7 @@ import DocLayout from '../../layouts/DocLayout.astro';
 import Email from '../../components/Email.astro';
 import LegalContact from '../../components/LegalContact.astro';
 import LegalFootLinks from '../../components/LegalFootLinks.astro';
-import { DAILYPASSBOOK, LEGAL_NAME, legalPath } from '../../lib/site';
+import { DAILYPASSBOOK, LEGAL_NAME, SUPPORT_EMAIL, legalPath } from '../../lib/site';
 import { organizationSchema, websiteSchema, breadcrumbSchema, webPageSchema } from '../../lib/schema';
 
 /**
@@ -11,17 +11,13 @@ import { organizationSchema, websiteSchema, breadcrumbSchema, webPageSchema } fr
  * Daily Passbook is a money app and its data is different (masked bank messages, device
  * details, PhonePe mandate records, three analytics companies).
  *
- * Ported from `~/AlertPaisa/web/src/pages/privacy.tsx` (rewritten 17 Nov 2026; the
- * in-app policy and the Play data-safety answers match it). Keep the meaning and
- * every fact in step with that file. Changes made in the port: the contact is
- * support@ (via Email / LegalContact) instead of admin@, the opening names the
- * registered company and the package, links go through legalPath() with trailing
- * slashes, "Changes and contact" became two sections so the LegalContact block can
- * close the page, and the retention paragraph is laid out as cards (same facts).
+ * Keep the policy text in step with docs/privacy-policy.md in the Daily Passbook
+ * app repo. The site adds the full legal contact block and app package, uses
+ * scoped links, and lays out the retention details as cards.
  */
 
 const app = DAILYPASSBOOK;
-const lastUpdated = 'November 2026';
+const lastUpdated = '5 December 2026';
 
 const description = `Privacy policy for ${app.name}: what stays on your phone, what the app sends to our server, payments, analytics, masking, how long data is kept, and how to delete your account.`;
 
@@ -40,7 +36,7 @@ const structuredData = [
 const sent = [
   {
     title: 'Sign-in',
-    body: 'You sign in with Truecaller, or with your phone number and a one-time code. We keep your phone number and, with Truecaller, the name it gives us.',
+    body: 'You sign in with Truecaller, or with your phone number and an OTP. We keep your phone number and, with Truecaller, the name Truecaller gives us. The server also assigns a random account code to support older app versions. New accounts do not use or keep a Google account email.',
   },
   {
     title: 'Device',
@@ -57,10 +53,6 @@ const sent = [
   {
     title: 'Subscription',
     body: 'If you start the ₹2 trial or subscribe, the server keeps your subscription status, the PhonePe mandate id, the order ids, the trial and renewal dates, how many monthly debits were taken and the amounts paid.',
-  },
-  {
-    title: 'Refer & Earn',
-    body: "Your account has a referral code. If a friend signs up with your link, we record that they came from you and when your free days were added. We never read your contacts: the app opens your phone's share menu and you choose who to send the link to.",
   },
 ];
 
@@ -132,7 +124,7 @@ const retention = [
   <section>
     <h2 id="sign-in">1. Sign-in and a Plan</h2>
     <p>
-      Sign-in with Truecaller, or with your phone number and a one-time code, is required to use {app.name}. The app also needs an active plan: a running ₹2
+      Sign-in with Truecaller, or with your phone number and a one-time code (OTP), is required to use {app.name}. The app also needs an active plan: a running ₹2
       one-day trial or the ₹199 monthly plan. Without one, the app’s features do not work, but
       messages that arrive meanwhile are still read and kept on your phone. The
       <a href={legalPath(app, 'terms')}>terms</a> and the
@@ -237,8 +229,9 @@ const retention = [
     <h2 id="delete">10. How to Delete Your Account</h2>
     <p>
       In the app: Settings → Need Help → Delete Account. This cancels your plan first. Or without the
-      app, by email: see <a href={legalPath(app, 'how-to-delete-account')}>how to delete your
-      account</a>.
+      app, by email to {SUPPORT_EMAIL} with the subject “Delete my {app.name} account” and the phone
+      number you signed in with: see <a href={legalPath(app, 'how-to-delete-account')}>how to
+      delete your account</a>. In the app it is erased straight away; by email within 7 days.
     </p>
   </section>
 
