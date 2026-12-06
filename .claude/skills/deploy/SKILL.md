@@ -33,7 +33,7 @@ npx wrangler pages deployment list --project-name hsrutility 2>&1 | grep -F "<sh
 The row gives the SHA, immutable `*.pages.dev` URL and status. `Active` means current production. `npx` fetches Wrangler because it is not a dependency.
 
 - Follow the [redirect body trap](../../../AGENTS.md#redirect-body-trap) before searching response content.
-- Custom-domain propagation can lag or mix deployments across pages. Compare the affected page on the immutable deployment URL to distinguish release failure from propagation.
+- Custom-domain propagation can lag or mix deployments across pages. Compare responses on `hsrutility.com` and the immutable deployment URL to distinguish release failure from propagation. For routing and contact changes, check the applicable legacy 301s, `/terms` redirect, `/pakiza/` 404s and support-email markup. [Legacy redirects](../../../docs/site.md#legacy-redirects), [Pakiza exclusion](../../../docs/site.md#pakiza-exclusion)
 - Cloudflare email rewriting can change live mailto links to `/cdn-cgi/l/email-protection#<hex>` and make a literal address grep miss. JSON-LD and `/llms.txt` are not rewritten. Check the source HTML for the email fences if a support address is obscured. [Email helper](../../../src/lib/email.ts)
 - Committed `dist/` is not production proof. `git show HEAD:dist/...` shows the repo, and the HTML matches what shipped only if rebuilt before the shipped commit.
 

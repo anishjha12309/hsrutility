@@ -11,13 +11,14 @@
 
 ## Policies
 
-- Use the app-specific public policies on `hsrutility.com`. The app server at `awaazpay-api.hsrutility.com` is separate. The Daily Passbook app repo's `web/wrangler.toml` assigns the custom domain to its production Worker `awaazpay-dev`, not this site.
+- Use the app-specific public policies on `hsrutility.com`. The app server at `awaazpay-api.hsrutility.com` is separate. The Daily Passbook app repo's `web/wrangler.toml` assigns the custom domain to its production Worker `awaazpay-dev`, not this site. When checking the live binding, look up that hostname under Workers & Pages and compare the Worker name with the app config.
 - Use `WallpaperApp` and `wallpaperApps()` for apps with `AppFact.legal`. The four shared legal templates under `src/pages/[app]/` use `wallpaperApps()` in `getStaticPaths` and `WallpaperApp` props. Keep `FREEMIUM_LINE` with shared billing facts for wallpaper pricing. Use `otherApps()` for apps without `legal`, `appNamesOr()` for a disjunctive list, and the app's `deletePath` and `cancelPath` for the in-app routes. [App facts](../src/lib/site.ts), [wallpaper templates](../src/pages/%5Bapp%5D/)
 - Keep the Daily Passbook landing page at `/dailypassbook/` and its `privacy-policy`, `terms`, `refund-policy` and `how-to-delete-account` pages under its own slug. As a money app without `AppFact.legal`, it uses app-specific policy text, not the shared wallpaper templates. Arul and Daily Passbook use `LegalContact` for `support@hsrutility.com`, the legal name, postal address and phone. [Daily Passbook policies](../src/pages/dailypassbook/), [shared contact](../src/components/LegalContact.astro)
 
 ## Legacy redirects
 
 - Keep all 20 `/awaazpay` and `/alertpaisa` variants. For each slug, the landing and four policy paths with and without a trailing slash use direct Cloudflare Pages 301s to the matching `/dailypassbook/` destinations. Astro provides static meta-refresh fallbacks for local preview and other hosts. Installed builds, the Play listing, Truecaller and Meta can still use these URLs. On a rename, repoint every existing line to the new slug and add the outgoing slug's paths to both files. Never remove a legacy path or chain redirects. [Pages rules](../public/_redirects), [Astro fallback](../astro.config.mjs)
+- Before changing legacy routing, check the Daily Passbook production track, published listing, App content privacy-policy URL and Data safety account-deletion URL in Play Console. Check the Android app's website and legal URLs in Truecaller, and the app domain, privacy-policy and user-data-deletion URLs in Meta App Settings → Basic. Record any reference to either legacy slug so old console links keep working. [Redirect table](../public/_redirects)
 - Keep `/privacy` and `/privacy/` resolving to the studio privacy policy for installed Arul and Pakiza builds. This keeps legacy in-app policy readers working without restoring removed app pages. [Pages rules](../public/_redirects), [Astro fallback](../astro.config.mjs)
 
 ## Pakiza exclusion
