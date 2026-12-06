@@ -13,9 +13,8 @@ interface Props {
   /** JSON-LD objects for this page. Built with the helpers in ../lib/schema.ts */
   structuredData?: object[];
   /**
-   * Set on every page under /<app-slug>/ and nowhere else. It swaps the nav and
-   * footer for that app's own, and keeps the other app's name out of the share-card
-   * alt text — which otherwise names both apps on all of them.
+   * Set on every app page and nowhere else. Scope the nav, footer and share-card
+   * alt text to that app so other app names stay on studio pages.
    */
   scope?: AppFact;
 }
@@ -38,7 +37,7 @@ const fullTitle = `${title} | HSR Utility`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const socialImageURL = shareImage && new URL(shareImage, Astro.site);
 
-// Named apps in the alt text follow the scope. On /pakiza/* it must not say Arul.
+// Share-card alt text names only the scoped app on an app page.
 const imageAlt = scope?.ogImage && !image
   ? `${scope.name}: ${scope.tagline}`
   : scope

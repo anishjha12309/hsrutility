@@ -17,18 +17,12 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    METRIC-MATCHED FALLBACKS
 
-   `font-display: swap` means text paints in a fallback face first. If that face
-   sets a different width, the text re-wraps when the real font arrives and
-   everything below it moves — layout shift with no image in sight. Lighthouse
-   caught exactly that on /privacy (CLS 0.078, attributed to "Web font loaded").
+   Match the fallback metrics to avoid layout shift from text rewrapping on a
+   font swap. Check Lighthouse for "Web font loaded" layout shifts on /privacy.
 
-   The fix is a fallback @font-face whose metrics are scaled to match the real
-   face, so the fallback occupies the same space and the swap is invisible.
-
-   The percentages below are MEASURED, not guessed. The Instrument faces were
-   read straight from the font tables with fontkit (avg lowercase advance /
-   unitsPerEm, against the same measurement for the local fallback); Plex was
-   canvas TextMetrics in Chrome:
+   Measure average lowercase advance / unitsPerEm for both Instrument and local
+   fallback faces with fontkit. Measure Plex against Courier New with canvas
+   TextMetrics in Chrome:
 
      Instrument Serif vs Georgia ..... 0.38400 / 0.48958 em = 78.43%
      Instrument Sans vs Arial ........ 0.51285 / 0.48170 em = 106.47%
@@ -39,9 +33,8 @@
    Instrument Sans metrics: upm 1000, ascent 970, descent -250, lineGap 0.
    ascent-override = 0.970 / 1.0647, descent-override = 0.250 / 1.0647.
 
-   Re-measure if a face is ever swapped — Instrument Serif is a NARROW display
-   face (Georgia scaled to 78%), and getting that number wrong is exactly what
-   produced the CLS above with a previous face.
+   Remeasure when changing a face. Instrument Serif is narrow enough that its
+   Georgia fallback needs the 78% adjustment.
 
    Caveat: local() can only match a font the device actually has. Arial and
    Courier New ship on Windows and macOS; on Android neither exists, the fallback
@@ -141,8 +134,8 @@
  * Two glyphs, 3.9kB — Inter-drawn ₹ and →, re-declared under the body family.
  *
  *   ₹ (U+20B9) sits inside the Latin-Extended range, so the single rupee sign in
- *   the Terms liability cap would pull down the whole -ext file for one
- *   character (measured at 450ms of LCP on /terms in a previous build).
+ *   the Terms liability cap would otherwise pull down the whole -ext file for one
+ *   character on the critical path.
  *
  *   → (U+2192) is in neither the latin nor the latin-ext range, so the arrows in
  *   "Settings → Delete account" would silently render in a system fallback.

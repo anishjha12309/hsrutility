@@ -576,17 +576,9 @@
 }
 
 /* ── Hero entrance ────────────────────────────────────────────────────────
-   CSS, not GSAP, and that is a performance decision rather than a stylistic one.
-
-   The hero paragraph is the LCP element on every page. Driving its entrance from
-   GSAP meant it sat at opacity 0 until a dynamically-imported 46kB chunk had
-   downloaded, parsed and run — Lighthouse measured 2.59s of "element render
-   delay" and an LCP of 2.1s on throttled mobile for a page whose HTML arrives in
-   13ms. Keyframes start on the first frame the browser paints, with no
-   dependency on the network, so LCP collapses back toward FCP.
-
-   GSAP still owns everything below the fold, where its scroll integration earns
-   the bytes. Total hero sequence: 310ms of stagger + 600ms = ~910ms.
+   Start the hero entrance with CSS on the first painted frame so the LCP region
+   does not wait for the GSAP chunk to download and run. GSAP handles scroll reveals
+   below the fold. Total hero sequence: 310ms of stagger + 600ms = ~910ms.
    ───────────────────────────────────────────────────────────────────────── */
 
 @keyframes hsr-word-rise {

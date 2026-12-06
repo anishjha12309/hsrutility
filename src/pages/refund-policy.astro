@@ -19,18 +19,10 @@ import {
 import { organizationSchema, websiteSchema, breadcrumbSchema, webPageSchema } from '../lib/schema';
 
 /**
- * The studio-wide refund position. Every app follows it, and each app also publishes
- * it under its own slug — which is the copy a Play listing or a store field should
- * point at, because it names the package and the app.
- *
- * This page exists so there is one URL that states the position for the studio as a
- * whole, and so nobody has to infer from one app's policy what another app does.
- * Strict no-refund, set by the owner on 2026-08-20.
- *
- * Daily Passbook (17 Nov 2026) holds the same position on payments already taken, but it
- * is not free to browse: a plan is required. Sentences about the wallpaper premium
- * tier are scoped to the wallpaper apps, and each other app's own pricing and
- * cancel route follow from `app.pricing` / `app.cancelPath`.
+ * State the studio's no-refund position on payments already taken. Use the scoped
+ * policy in store fields because it identifies the app and package. Keep wallpaper
+ * premium separate from a required money-app plan. Read each app's pricing and
+ * in-app cancel route from app.pricing and app.cancelPath.
  */
 const wallpapers = wallpaperApps();
 const wallpaperNames = appNames(wallpapers);

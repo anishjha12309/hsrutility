@@ -6,14 +6,11 @@ import { DAILYPASSBOOK, LEGAL_NAME, legalPath } from '../../lib/site';
 import { organizationSchema, websiteSchema, breadcrumbSchema, webPageSchema } from '../../lib/schema';
 
 /**
- * Daily Passbook's terms of use, ported from `~/AlertPaisa/web/src/pages/terms.tsx`
- * (rewritten 17 Nov 2026; the in-app text policy_terms_body matches it). Not the
- * shared wallpaper template: the plan, the trial and the cancel route differ.
+ * Use Daily Passbook's own terms because its plan, trial and cancel route differ
+ * from the wallpaper apps. Keep the app package, scoped links and support contact.
  *
  * "HSR UTILITY APPS PVT LTD, the name you see in your UPI app" stays word for word:
- * it is the debit name users see, and naming it is what stops a ₹2 debit reading
- * as a stranger's. Changes made in the port: support@ instead of admin@, the
- * LegalContact block, the package line, legalPath() links.
+ * it names the merchant readers see so the ₹2 debit is recognisable.
  */
 
 const app = DAILYPASSBOOK;

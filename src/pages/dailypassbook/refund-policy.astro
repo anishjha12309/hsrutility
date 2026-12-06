@@ -7,14 +7,10 @@ import { DAILYPASSBOOK, LEGAL_NAME, legalPath } from '../../lib/site';
 import { organizationSchema, websiteSchema, breadcrumbSchema, webPageSchema } from '../../lib/schema';
 
 /**
- * Daily Passbook's refund policy, ported from `~/AlertPaisa/web/src/pages/refund.tsx`
- * (rewritten 17 Nov 2026; the in-app text policy_refund_body matches it).
- *
- * Same position as the studio's: payments already taken are not refunded, and the
- * ₹2 is a bank verification that is reversed. Unlike the wallpaper apps' page it
- * says outright that failed, duplicate or wrong debits ARE refunded — that is the
- * Daily Passbook text, keep it. Changes made in the port: support@ instead of admin@, the
- * LegalContact block, the package line, legalPath() links.
+ * Keep Daily Passbook's policy app-specific. Payments already taken are not
+ * refunded, the bank reverses the ₹2 verification debit, and failed, duplicate
+ * or wrong debits are refunded. Keep the app package and scoped legal links with
+ * the shared support contact.
  */
 
 const app = DAILYPASSBOOK;

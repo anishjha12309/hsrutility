@@ -6,13 +6,8 @@ import { APPS, LEGAL_NAME, SITE_URL, legalPath } from '../lib/site';
 import { organizationSchema, websiteSchema, breadcrumbSchema, webPageSchema } from '../lib/schema';
 
 /**
- * The WEBSITE's terms. Re-scoped from the studio-wide app terms on 2026-08-20, when
- * each app got its own set under its own slug.
- *
- * Everything about accounts, subscriptions, billing and submissions moved to those —
- * none of it happens here. What is left is what a brochure site actually needs, and
- * it stays short on purpose: padding it back out with clauses about services this
- * site does not offer is how the app terms and these two drift apart.
+ * These terms cover the brochure site. Keep accounts, subscriptions, billing and
+ * submissions in the app-specific terms so obligations cannot drift across pages.
  */
 const host = SITE_URL.replace(/^https?:\/\//, '');
 const lastUpdated = 'August 2026';

@@ -97,14 +97,7 @@ function wireAnchors(signal: AbortSignal) {
   );
 }
 
-/*
- * There is deliberately no hero animation here.
- *
- * The hero is the LCP region, so its entrance is pure CSS keyframes (see the
- * "Hero entrance" block in global.css) and begins on the first painted frame.
- * Routing it through GSAP put a 46kB network dependency in front of the largest
- * element on the page and cost ~2.6s of LCP render delay on throttled mobile.
- */
+/* Keep the hero out of this module. See "Hero entrance" in global.css. */
 
 /** Sections fade and rise once as they enter. */
 function scrollReveals(
@@ -112,13 +105,8 @@ function scrollReveals(
   ScrollTrigger: typeof import('gsap/ScrollTrigger').ScrollTrigger
 ) {
   /*
-   * ScrollTrigger.batch, not a trigger per element.
-   *
-   * The home page has ~30 .reveal elements. One tween-with-scrollTrigger each means
-   * ~30 independent triggers, each measuring its own element on every refresh —
-   * which showed up as 700ms of Style & Layout on throttled mobile. batch() shares
-   * one observer across the set and hands back groups, so elements that enter
-   * together also animate together (a better stagger, incidentally).
+   * Use ScrollTrigger.batch to share observation and avoid per-element layout
+   * work on refresh. Items that enter together animate as a group.
    */
   ScrollTrigger.batch('.reveal', {
     start: 'top 88%',

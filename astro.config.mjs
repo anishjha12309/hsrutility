@@ -27,21 +27,8 @@ export default defineConfig({
 
   integrations: [placeholderLegalRoutes, sitemap()],
 
-  // /privacy was the studio-wide policy until 2026-08-20, when each app got its own
-  // and this slug was re-scoped to /privacy-policy for the website. Every already
-  // installed Pakiza and Arul build still opens https://hsrutility.com/privacy/ in
-  // its in-app reader, so the slug has to keep resolving — a 404 inside a Play
-  // reviewer's policy screen is the worst possible way to find this out. Astro emits
-  // a static redirect page for it in a static build.
-  //
-  // The app's sub-site was /awaazpay/ (until 2026-11-18), then /alertpaisa/ (until
-  // 2026-11-20), now /dailypassbook/. Installed builds, the Play listing, Truecaller and
-  // Meta link the old pages, so every old address keeps resolving, straight to the
-  // current page. Never remove one.
-  //
-  // In production `public/_redirects` answers these with a real 301 before any file is
-  // served; the meta-refresh pages Astro builds from this list are only a fallback (local
-  // preview, another host). Add a new old address to both.
+  // Astro emits meta-refresh fallbacks for local preview and other hosts.
+  // Keep these in sync with the Cloudflare 301s in public/_redirects. See docs/site.md.
   redirects: {
     '/privacy': '/privacy-policy',
     '/awaazpay': '/dailypassbook/',
@@ -57,8 +44,7 @@ export default defineConfig({
   },
 
 
-  // Tailwind 4 ships as a Vite plugin; the old @astrojs/tailwind integration is
-  // deprecated and was removed in the rebuild.
+  // Use Tailwind 4's Vite plugin rather than the deprecated @astrojs/tailwind integration.
   vite: {
     plugins: [tailwindcss()],
   },
@@ -71,7 +57,7 @@ export default defineConfig({
   },
 
   image: {
-    // App icons are the only raster images on the site. AVIF first, WebP fallback.
+    // Provide responsive app icons and screenshots. AVIF first, WebP fallback.
     responsiveStyles: true,
   },
 });

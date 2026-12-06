@@ -24,17 +24,9 @@ import {
 } from '../lib/schema';
 
 /**
- * PORTED from the previous build. Three answers were factually stale and are corrected
- * against the app repos (the source of truth for app facts):
- *   - Arul is LIVE on Google Play (was: "both apps are being prepared").
- *   - Premium unlocks applying, setting ringtones and SHARING (was: "saving").
- *     Both app READMEs say sharing; saving was never the gated action.
- *   - The invented legal entity is gone, and "nasheeds" is now "ringtones".
- * Everything else is unchanged.
- *
- * Daily Passbook added 17 Nov 2026: answers that described wallpaper features or the
- * wallpaper premium tier as true of every app are scoped to the wallpaper apps, and
- * Daily Passbook's own line follows (facts from its Play listing and policies).
+ * Scope wallpaper features and premium to wallpaper apps. Premium unlocks applying
+ * wallpapers, setting ringtones and sharing wallpapers, not saving. Use each
+ * money app's listing and policies for its own answer.
  */
 
 const wallpaperNames = appNames(wallpaperApps());

@@ -8,8 +8,8 @@
  * nothing extra to install.
  *
  * The mark geometry here mirrors src/components/Logo.astro and public/*.svg.
- * When the real logo lands, replace public/icon.svg + public/favicon.svg, update
- * MARK below, and re-run — no other file needs to change.
+ * When changing the mark, update public/icon.svg, public/favicon.svg, Logo.astro
+ * and MARK together, then run the generator so all sizes agree.
  */
 
 import { readFile, writeFile } from 'node:fs/promises';
@@ -38,11 +38,9 @@ const MARK = (id) => `
 /**
  * Open Graph card, 1200x630.
  *
- * Set in Arial rather than Space Grotesk: this is rasterised by sharp's SVG
- * renderer, which only sees fonts installed on the machine. Arial is the declared
- * fallback for the display face anyway, so the card stays on-brand. Swap for the
- * real face by embedding it as a base64 @font-face if this ever needs to be
- * pixel-exact.
+ * The SVG requests Arial because Sharp's renderer sees machine-installed fonts,
+ * not the site's CSS faces. For an exact site-face match, embed it as a base64
+ * @font-face.
  */
 const OG_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>

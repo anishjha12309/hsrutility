@@ -1,69 +1,42 @@
 ---
 name: deploy
-description: Ship the HSR Utility site to hsrutility.com. Builds, commits, pushes to master, and confirms the live result. Use when asked to deploy, publish, ship, push live, or release the site — and when asked whether something is deployed yet. Covers the Cloudflare Pages git integration and the traps that make a live check report the wrong thing.
+description: Guides the build, commit, push to master and verification of the HSR Utility site on Cloudflare Pages. Use when asked to deploy, publish, ship, push live, release, or check whether a change is deployed.
+disable-model-invocation: true
 ---
 
 # Deploy hsrutility.com
 
-Scope: build, commit, push, confirm. Content changes are a separate task.
+Build, preview, commit, push to `master`, then confirm. Pushing `master` deploys the live site, so push only after the build and preview pass. Content changes are a separate task. For a status check, use only the confirmation steps.
 
-## The mechanism
+## Release path
 
-Cloudflare Pages project `hsrutility` serves hsrutility.com, git-connected to
-`github.com/anishjha12309/hsrutility` on `master`. **Pushing to master is the
-deploy** — Cloudflare builds and promotes on its own, and every deployment is tied
-to a commit SHA.
-
-`wrangler pages deploy` is wrong here: on a git-connected project a direct upload
-bypasses the integration and leaves a deployment with no commit behind it. The
-missing `wrangler.toml`, deploy script and CI workflow are the design, not a gap.
-
-## Before pushing
-
-`dist/` is committed and not ignored, so it must be rebuilt or the shipped HTML
-disagrees with its source. Astro prints `Complete!` on some non-fatal paths — the
-exit code is the signal:
+- Use the Git integration for Cloudflare Pages project `hsrutility`, linked to `github.com/anishjha12309/hsrutility`. The production branch and release checks are in [AGENTS.md](../../../AGENTS.md#development-and-release). Each production deployment is tied to its commit SHA.
+- Release through Git, not `wrangler pages deploy`, because direct uploads bypass that link. The absence of a Wrangler config, deploy script and CI workflow is intentional.
+- Rebuild tracked, non-ignored `dist/` before a release commit so shipped HTML agrees with source. Check the build exit code, not Astro's `Complete!` message.
 
 ```bash
-set -o pipefail; npm run build 2>&1 | tail -3; echo "EXIT: $?"
+set -o pipefail
+npm run build \
+  2>&1 | tail -3
+echo "EXIT: $?"
 ```
 
-This tree has repeatedly held uncommitted work from earlier sessions, which
-`git add -A` sweeps into the commit. Diff whatever you did not edit yourself.
+- `astro preview` serves `dist/`. `astro dev` does not show what ships. Check the affected pages, including app legal pages that Google Play review reads. Record the preview server in the session scratchpad. Stop it by port with `lsof -ti tcp:<port> -sTCP:LISTEN | xargs kill`.
+- `git add -A` sweeps in unrelated uncommitted work. Diff anything outside the task before staging.
 
-The legal pages here are what Google Play review reads. Get a go-ahead before
-pushing — approval for one push is not approval for the next.
-
-## Confirming it landed
+## Confirm the release
 
 ```bash
 npx wrangler pages deployment list --project-name hsrutility 2>&1 | grep -F "<sha>"
 ```
 
-The row carries the SHA, a permanent `*.pages.dev` URL and a status; `Active` is
-current production. Wrangler is deliberately not a dependency; `npx` fetches it.
+The row gives the SHA, immutable `*.pages.dev` URL and status. `Active` means current production. `npx` fetches Wrangler because it is not a dependency.
 
-Four things make a live check report something false:
+- Follow the [redirect body trap](../../../AGENTS.md#redirect-body-trap) before searching response content.
+- Custom-domain propagation can lag or mix deployments across pages. Compare the affected page on the immutable deployment URL to distinguish release failure from propagation.
+- Cloudflare email rewriting can change live mailto links to `/cdn-cgi/l/email-protection#<hex>` and make a literal address grep miss. JSON-LD and `/llms.txt` are not rewritten. Check the source HTML for the email fences if a support address is obscured. [Email helper](../../../src/lib/email.ts)
+- Committed `dist/` is not production proof. `git show HEAD:dist/...` shows the repo, and the HTML matches what shipped only if rebuilt before the shipped commit.
 
-- `/terms` 308s to `/terms/`. Without `curl -L` the body is empty and every grep
-  finds nothing — indistinguishable from a missing change.
-- The custom domain can serve the previous deployment, or a mix across pages, for a
-  window after the new one goes `Active`. A deployment's own `*.pages.dev` URL is
-  immutable, so it separates "not deployed" from "not propagated yet".
-- Live mailto links are rewritten to `/cdn-cgi/l/email-protection#<hex>`, so
-  grepping live HTML for `support@…` misses them on a correct page. The JSON-LD and
-  `llms.txt` are not rewritten.
-- Committed `dist/` matches production only if it was rebuilt before the commit
-  that shipped. `git show HEAD:dist/...` describes the repo, not the site.
+## Roll back
 
-## Previewing
-
-`astro preview` serves the built `dist/`; `astro dev` does not show what deploys.
-Log the server to the session scratchpad. Stop it by port with
-`lsof -ti tcp:<port> -sTCP:LISTEN | xargs kill`.
-
-## Rolling back
-
-Deployments are immutable and keep permanent URLs. Promote an earlier one from the
-dashboard, or revert the commit and push — the latter keeps git and the deploy
-history in agreement, which is the point of the integration.
+For the owner, promote an earlier immutable deployment in the dashboard, or revert the release commit and push. Revert-and-push keeps Git and deployment history aligned.

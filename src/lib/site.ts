@@ -1,53 +1,27 @@
 /**
- * Single source of truth for studio and app facts.
+ * Shared facts for pages, JSON-LD and llms.txt. Use APPS, appNames() and
+ * allAppsPhrase() so the app count and name list follow the registry.
  *
- * Every page, every JSON-LD block, llms.txt and the manifest read from here, so a
- * fact can only be wrong in one place.
+ * HSR Utility is the brand for nav, hero, footer, page titles and meta. Use the
+ * registered name and postal address on legal pages and in Organization JSON-LD.
+ * Play review requires the legal identity and reachable contact on policy pages.
  *
- * TWO HARD RULES:
- *
- * 1. Nothing may hard-code how many apps exist. There will be more. Use APPS,
- *    `appNames()` and `allAppsPhrase()` instead of writing "two apps" or
- *    "Pakiza and Arul" into copy — adding a third app should be an edit to this
- *    file and nothing else.
- *
- * 2. HSR Utility is the BRAND; `LEGAL_NAME` (HSR Utility Apps Private Limited) is
- *    the registered company behind it. Confirmed by the owner on 2026-08-13, after a
- *    Play review note asked for the full company name and a reachable phone number
- *    in every policy — an earlier pass had removed both as invented. The company
- *    name, postal address and phone belong on the legal pages and in the
- *    Organization JSON-LD only. Nav, hero, footer, page titles and meta stay
- *    branded "HSR Utility" — do not swap those. The legal name now contains the
- *    brand string; that does not merge the two — `LEGAL_NAME` still stays out of
- *    nav, hero, footer and titles.
- *
- *    Company name, registered address and support email were all replaced by the
- *    owner on 2026-08-19 (HSR Energy Private Limited / Bengaluru / support@hsrapps.com
- *    are all dead). The phone number was replaced on 2026-09-09 — the previous one
- *    was the owner's personal line, and users found it and rang it for app support.
- *
- * Facts here are verified against the app repos (`c:\Anish\Pakiza`,
- * `c:\Anish\Arul`). Do not add a capability you have not found in that code —
- * "saved favourites" was on this site for months and neither app has ever had it.
- * Daily Passbook's copy comes ONLY from its Play listing (`~/AlertPaisa/docs/play-store/
- * 03-listing-text.md`, the full description), which lists exactly what the release
- * build shows, and its legal pages from `~/AlertPaisa/web/src/pages/*.tsx`.
+ * Verify features in the app repos before adding claims such as saved favourites.
+ * For Daily Passbook marketing use the full release description in
+ * ~/DailyPassbook/docs/play-store/03-listing-text.md. Keep policy text app-specific.
  */
 
 export const SITE_URL = 'https://hsrutility.com';
 export const SUPPORT_EMAIL = 'support@hsrutility.com';
 export const COPYRIGHT_YEAR = 2026;
 
-/** Registered company. Legal pages and JSON-LD only — see hard rule 2 above. */
+/** Registered company. Use only in legal pages and Organization JSON-LD. */
 export const LEGAL_NAME = 'HSR Utility Apps Private Limited';
 
 /**
- * Published support phone. Display form only — there is deliberately no `tel:`
- * href and no `telephone` in the JSON-LD. The number this replaced was the owner's
- * personal line: it was harvested from both, and one-tap dialling turned every
- * policy page into a support hotline the studio has never offered. It is published
- * because Play review and the payment aggregator want a reachable number on the
- * policy pages — not because it is a channel for app questions.
+ * Play review and the payment aggregator need a reachable number on policies.
+ * Display it as plain text, without a tel: link or JSON-LD telephone. Scrapers and
+ * one-tap dialling can turn a compliance contact into an unwanted support hotline.
  */
 export const SUPPORT_PHONE = '+91 8009191175';
 
@@ -133,7 +107,7 @@ export interface AppFact {
   ogImage?: string | false;
   /**
    * Only the wallpaper apps have this: it feeds the shared legal templates in
-   * src/pages/[app]/. An app without it (Daily Passbook, a money app) writes its own
+   * src/pages/[app]/. An app without it writes its own
    * legal pages under src/pages/<slug>/. Use `wallpaperApps()` to iterate the
    * apps that have it.
    */
@@ -147,20 +121,19 @@ export type WallpaperApp = AppFact & { legal: LegalFacts };
  * The handful of facts where the apps genuinely differ, pulled out so the legal
  * templates can stay app-agnostic instead of branching on `slug`.
  *
- * Every field is audited against the app repo. The apps are NOT symmetric and the
- * differences are deliberate — flattening them into one sentence is how a policy
- * ends up describing a feature the app does not have.
+ * Verify fields against the app repo so a shared policy does not describe a
+ * feature the app does not have.
  */
 export interface LegalFacts {
-  /** What the in-app upload screen accepts. Pakiza's has two tabs, Arul's one. */
+  /** What the in-app upload screen accepts. Check the upload screen. */
   submissions: string;
   /** What the offline reminder scheduler actually produces. Absent where the app has none. */
   reminders?: string;
-  /** True where the invite-and-reward scheme exists. Arul retired its scheme. */
+  /** True where the app offers an invite-and-reward scheme. */
   referrals: boolean;
   /**
    * Privacy-policy items only this app has, audited against the app repo. The
-   * policy template appends them, so an app without them reads exactly as before.
+   * policy template appends them only for the app that needs the disclosures.
    */
   privacy?: {
     /** Month the policy text last changed, when later than the shared template's. */
@@ -190,9 +163,8 @@ export interface LegalFacts {
   languages: string;
   /**
    * True where the app fetches a display face from Google's font CDN on first
-   * launch, which discloses the device IP before sign-in. Pakiza does; Arul
-   * bundles its faces and makes no such request. Disclosed because it is true
-   * today — if Pakiza ever bundles too, flip this and the entry disappears.
+   * launch, which discloses the device IP before sign-in. Arul bundles its faces
+   * and makes no such request.
    */
   googleFontsCdn: boolean;
   /** What the catalogue consists of, for the refund policy's free-tier line. */
@@ -200,23 +172,14 @@ export interface LegalFacts {
 }
 
 /* ── Billing ──────────────────────────────────────────────────────────────────
-   Verified against BOTH app repos, 2026-08-20. Do not restate these numbers in a
-   page — every one of them is wrong somewhere the moment it exists twice.
+   Keep shared prices here so pages agree. Check Arul's Worker payment routes and
+   PhonePe mandate, not database seed prices. A first-time subscriber gets the
+   auto-reversed ₹2 PENNY_DROP and a one-day trial. A returning subscriber pays the
+   full amount as a TRANSACTION with no trial.
 
-   The subscription is a PhonePe UPI Autopay mandate: `maxAmount: 19900` in
-   `workers/src/lib/phonepe.ts` in each repo, and `TRIAL_DAYS = 1` in
-   `workers/src/routes/payments.ts`. A first-time subscriber goes through a ₹2
-   PENNY_DROP that the bank auto-reverses; someone who has already used their one
-   trial is charged the full amount as a TRANSACTION instead, with no trial.
-
-   Pakiza's `db/seed.sql` carried ₹49/₹499 until 2026-08-20 — stale values that
-   never matched the Worker's real debit, and that nothing in the app read (its
-   own fallback was already ₹199). Corrected in the repo, not worked around here.
-
-   Daily Passbook (added 17 Nov 2026) bills the same way at the same numbers: a ₹2
-   one-day trial by UPI AutoPay that is reversed, then ₹199 a month on a PhonePe
-   mandate capped at ₹199 (its terms.tsx and refund.tsx). If it ever diverges, give
-   it its own constants rather than editing these. */
+   Daily Passbook uses the same figures: an auto-reversed ₹2 one-day UPI AutoPay
+   trial and ₹199 monthly on a PhonePe mandate capped at ₹199. Use app-specific
+   constants if its pricing diverges. */
 
 export const MONTHLY_PRICE = '₹199';
 export const TRIAL_DAYS = 1;
@@ -297,8 +260,8 @@ export const ARUL: AppFact = {
   legal: {
     submissions: 'a wallpaper',
     referrals: false,
-    // Audited against the Arul repo on 2026-11-18: merged manifest, the Worker's
-    // rashifal, geo and push routes, and the analytics docs.
+    // Verify against Arul's merged manifest, Worker rashifal, geo and push routes,
+    // and analytics docs so the policy describes what the shipped app does.
     privacy: {
       updated: 'November 2026',
       collected: [
@@ -530,7 +493,7 @@ const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven
 /** "one" / "two" / "three" … falls back to digits past seven. */
 export const numberWord = (n: number) => NUMBER_WORDS[n] ?? String(n);
 
-/** "Pakiza and Arul" · with three: "Pakiza, Arul, and Sahil". */
+/** Joins app names as a conjunction. */
 export const appNames = (apps: AppFact[] = APPS) =>
   new Intl.ListFormat('en', { style: 'long', type: 'conjunction' }).format(apps.map((a) => a.name));
 
@@ -542,7 +505,7 @@ export const allAppsPhrase = (apps: AppFact[] = APPS) =>
 export const allAppsPhraseLower = (apps: AppFact[] = APPS) =>
   apps.length === 2 ? 'both apps' : 'all our apps';
 
-/** "our Android apps Pakiza and Arul" — for the legal pages' defined term. */
+/** Names the Android apps for the legal pages' defined term. */
 export const appsLegalPhrase = (apps: AppFact[] = APPS) =>
   `our Android ${apps.length === 1 ? 'application' : 'applications'} ${appNames(apps)}`;
 
@@ -556,21 +519,14 @@ export const wallpaperApps = (): WallpaperApp[] =>
 /** The apps that do not — each writes its own legal pages under src/pages/<slug>/. */
 export const otherApps = () => APPS.filter((a) => a.legal === undefined);
 
-/** "Pakiza or Arul" · with three: "Pakiza, Arul, or Daily Passbook". */
+/** Joins app names as a disjunction. */
 export const appNamesOr = (apps: AppFact[] = APPS) =>
   new Intl.ListFormat('en', { style: 'long', type: 'disjunction' }).format(apps.map((a) => a.name));
 
 /* ── Per-app legal pages ──────────────────────────────────────────────────────
-   Each app is a self-contained sub-site: /<slug> plus the five documents below.
-
-   The apps DO NOT link to one another. Pakiza serves an Islamic audience and Arul
-   a Hindu one, and a page that puts the two one click apart invites a reading
-   neither app is asking for. The studio home is the single page where both names
-   appear — everything under /<slug> carries that app's chrome, that app's legal
-   links and nothing else. `Layout`'s `scope` prop is what enforces it.
-
-   Order is deliberate: it is the order the footer and the related-links row render
-   in, and privacy leads because it is the one a Play reviewer opens first. */
+   The app sub-site treats its landing page and four policies as one scoped set.
+   Keep privacy first in the footer and related links because a Play reviewer
+   opens it first. See AGENTS.md for app-page isolation. */
 
 export interface LegalDoc {
   /** Path segment under /<app-slug>/. Matches the slugs the Play Console fields

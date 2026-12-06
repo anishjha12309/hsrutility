@@ -4,10 +4,8 @@ import { legalSiblings, type AppFact } from '../lib/site';
 /**
  * The related-links row at the foot of a legal document.
  *
- * Scoped to an app it lists that app's other four documents and a route back to the
- * app's own page — the pattern the benchmark uses, and the reason a reader who lands
- * on a refund policy from a store listing can reach the terms without a nav. It never
- * links out to the studio pages or to the other app.
+ * Link to the scoped app's landing page and other policies so a store visitor can
+ * reach them without the nav. Keep studio and other app links off scoped pages.
  */
 interface Props {
   app?: AppFact;

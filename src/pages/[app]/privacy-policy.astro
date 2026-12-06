@@ -7,21 +7,12 @@ import { wallpaperApps, LEGAL_NAME, legalPath, type WallpaperApp } from '../../l
 import { organizationSchema, websiteSchema, breadcrumbSchema, webPageSchema } from '../../lib/schema';
 
 /**
- * One privacy policy per app, from one template.
+ * Keep every data category, third party and policy link, permission, retention
+ * period and right so the disclosure agrees with Play data-safety review.
  *
- * Condensed on 2026-08-20 on the owner's instruction — SHORTER WORDING, IDENTICAL
- * SUBSTANCE. Nothing disclosed was dropped: every data category, every third party
- * and its policy link, every permission, every retention period and every right is
- * still here. What went was throat-clearing, repetition and editorialising.
- *
- * That constraint is not stylistic. This page is what a Play data-safety review gets
- * compared against, so a category trimmed for brevity is a discrepancy rather than a
- * tidier page. Shortening it further means cutting sentences, never items.
- *
- * The permission list was audited against the MERGED Android manifests, not the
- * hand-written source manifests — the shipped app declares more than the source file
- * does, because libraries add their own. Asymmetries between the apps read from
- * `app.legal` so they cannot drift.
+ * Check the merged Android manifest for permissions because libraries declare
+ * some that do not appear in the source manifest. Read app-specific differences
+ * from app.legal so scope and disclosure cannot drift.
  *
  * The cookie paragraph names the website's cookie policy but does NOT link to it:
  * that page is studio-level and names every app, so a link there is a single click

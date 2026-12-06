@@ -1,30 +1,14 @@
 /**
  * Shared JSON-LD (schema.org) builders.
  *
- * Everything is wired into one entity graph via @id references so search engines
- * and AI answer engines resolve "HSR Utility", "Pakiza" and "Arul" consistently:
+ * Use @id links so search and answer engines resolve one entity graph. The
+ * organization publishes the website and each app. Pages reference the entities
+ * they describe. Use the brand for Organization.name and the registered identity
+ * for legalName and address.
  *
- *   Organization (#organization)
- *     ^-- publisher -- WebSite (#website)
- *     ^-- publisher -- MobileApplication (Pakiza)
- *     ^-- publisher -- MobileApplication (Arul)
- *     ^-- publisher -- MobileApplication (Daily Passbook, FinanceApplication)
- *     ^-- about ------ WebPage (per page)
- *
- * Organization carries legalName and address: HSR Utility Apps Private Limited
- * is the registered company behind the HSR Utility brand (owner-confirmed
- * 2026-08-13; name, address and email replaced 2026-08-19). `name` stays the brand
- * — that is what users search for — and legalName carries the registration, which
- * is exactly how schema.org splits them.
- *
- * Deliberate omissions (do NOT "fix" these without real data):
- *   - Organization.telephone — removed 2026-09-09. It is the field lead-gen
- *     scrapers harvest and it put a one-tap Call button in Google's knowledge
- *     panel, which is how a personal number became a support hotline. The number
- *     still appears on the policy pages, which is where compliance wants it.
- *   - Organization.sameAs — no social profiles exist yet.
- *   - aggregateRating / review — only with real Play Store numbers. Inventing one to
- *     force a rich result violates Google's structured-data policy.
+ * Omit Organization.telephone so lead scrapers and knowledge-panel Call buttons
+ * do not turn the policy contact into a hotline. Add sameAs only for verified
+ * social profiles and aggregateRating or review only with real Play Store data.
  */
 
 import {
@@ -73,13 +57,9 @@ export const websiteSchema = {
 };
 
 /**
- * An app as an entity, not a rich-result play. These will not light up in the Rich
- * Results Test — that needs offers + aggregateRating, which we only add with honest
- * Play Store numbers. The value is an unambiguous "what is Pakiza" / "what is Arul".
- *
- * `offers` is safe to state: every app is free to download, and that is a fact
- * independent of the premium tier or plan inside it. `applicationCategory` comes
- * from the app's own fact: Lifestyle for the wallpaper apps, Finance for Daily Passbook.
+ * Describe each app as an entity. `offers` describes the free download, not the
+ * in-app premium tier or plan. Use each app's applicationCategory and omit ratings
+ * rather than inventing data to qualify for rich results.
  */
 export const appSchema = (app: AppFact) => ({
   '@context': 'https://schema.org',
@@ -130,12 +110,8 @@ export const webPageSchema = (opts: { path: string; name: string; description: s
 });
 
 /**
- * FAQPage — built from the SAME array that renders the visible FAQ, so the markup
- * cannot drift from the on-page text (Google's structured-data policy forbids
- * mismatches, and that rule outlived the rich result itself).
- *
- * Reality check: Google retired FAQ rich results on 2026-05-07. This produces no
- * SERP visual. It is kept because AI answer engines still parse it for grounding.
+ * Build FAQPage from the array that renders the visible FAQ. The text must match
+ * for search guidelines, and it gives answer engines the same source as readers.
  */
 export const faqPageSchema = (faqs: { q: string; a: string }[]) => ({
   '@context': 'https://schema.org',

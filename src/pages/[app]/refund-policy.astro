@@ -15,21 +15,17 @@ import {
 import { organizationSchema, websiteSchema, breadcrumbSchema, webPageSchema } from '../../lib/schema';
 
 /**
- * Refund & cancellation policy, one per app. Strictly no-refund, set by the owner on
- * 2026-08-20. Condensed the same day — shorter wording, identical position.
+ * Refund and cancellation policy for each wallpaper app. State the strict
+ * no-refund position after explaining how to cancel.
  *
  * Two things keep the refusal from reading as a trap, and both have to stay:
  *
- *  - The cancellation route comes FIRST, before the refusal. A no-refund policy is
- *    only fair if stopping the charges is easy and obvious.
- *  - The ₹2 mandate verification is named and explained. The bank reverses it, so it
- *    is not a refund case at all — but the user watches it leave their account, and
- *    an unexplained debit on a page about refunds is the worst possible place for a
- *    gap.
+ *  - Put the cancellation route first so readers can stop future charges.
+ *  - Explain the ₹2 verification debit and bank reversal so it does not look
+ *    like a missing refund.
  *
- * Billing is a PhonePe UPI Autopay mandate, NOT Google Play. Anyone assuming Play
- * billing will hunt for a Play refund button, fail to find one, and file a
- * chargeback — so the page says so outright.
+ * Name PhonePe UPI AutoPay as the payment route so readers do not look for a
+ * Google Play refund button and file a chargeback when they cannot find one.
  */
 // Wallpaper apps only: an app without `legal` (Daily Passbook) has its own page under
 // src/pages/<slug>/, and this template's wording would be wrong for it.

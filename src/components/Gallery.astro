@@ -4,10 +4,8 @@ import { shotImage } from '../lib/media';
 import type { AppFact } from '../lib/site';
 
 /**
- * The app's store graphics as a PAGED CAROUSEL (Anish's pick over the old
- * free-scrolling rail, whose visible scrollbar he vetoed).
- *
- * Under the hood it is still a native scroll-snap container — that is what
+ * Use a paged carousel without a visible scrollbar for app store graphics.
+ * A native scroll-snap container is what
  * keeps touch swipe, trackpad drag and keyboard scrolling for free — but the
  * scrollbar is hidden and the interface is arrows + page dots. The dot count
  * is measured from real layout on load and resize, so any number of shots and

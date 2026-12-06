@@ -8,14 +8,10 @@ import { DAILYPASSBOOK, SUPPORT_EMAIL, legalPath } from '../../lib/site';
 import { organizationSchema, websiteSchema, breadcrumbSchema, webPageSchema } from '../../lib/schema';
 
 /**
- * The account-deletion URL Google Play asks for. Ported from
- * `~/AlertPaisa/web/src/pages/delete-account.tsx` (rewritten 17 Nov 2026).
- *
- * Changes made in the port: support@ instead of admin@; in-app deletion leads and
- * email follows (the source lists email first; the site's Play-reviewed shape puts
- * the instant route first, same steps); the LegalContact block and the "Applies
- * to" row; legalPath() links. For accounts that use phone sign-in, the email route
- * requires the number used to sign in.
+ * App-specific account-deletion URL for Google Play. Lead with instant in-app
+ * deletion, then the support email fallback. For phone sign-in, ask for the number
+ * used to sign in. Use LegalContact for the "Applies to" row and legalPath() for
+ * scoped policy links.
  */
 
 const app = DAILYPASSBOOK;

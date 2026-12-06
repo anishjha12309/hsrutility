@@ -36,24 +36,14 @@ const pricingGroups = APPS.reduce<{ names: string[]; body: string }[]>((groups, 
 const listFormat = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' });
 
 /**
- * NO APP ARTWORK ON THIS PAGE. Every screenshot and store graphic belongs to the
- * app's own sub-site and appears only there.
- *
- * This is the one page where both app names sit together, and it used to sit them
- * together as a designed pair: a hero fan that placed Pakiza's mosque graphic beside
- * Arul's deity graphic, then a full-width themed slab each. One serves an Islamic
- * audience and the other a Hindu one, and that composition invited a reading neither
- * app asks for. What replaces it is a plain card per app on one neutral surface —
- * the apps are the focus, the facts do the work, and no layout decision implies a
- * relationship between them. Do not reintroduce a shot, a shared strip or a
- * side-by-side comparison here.
+ * Keep screenshots and store graphics on the app's own sub-site. Use one plain
+ * card per app on a neutral surface so the studio home does not imply a pairing.
+ * Avoid a screenshot fan, a shared art strip or a side-by-side comparison.
  */
 ---
 
 <Layout title="Indie Android studio" description={description} structuredData={structuredData}>
-  {/* ── Hero — copy only. The screenshot fan that sat to its right showed one
-      graphic per app side by side; see the note in the frontmatter for why it is
-      gone rather than merely reordered. ──────────────────────────────────── */}
+  {/* Copy-only hero. Keep app artwork in the corresponding sub-site. */}
   <section class="hero" data-hero aria-labelledby="hero-heading">
     <div class="shell hero-inner">
       <div class="hero-copy">
@@ -232,11 +222,7 @@ const listFormat = new Intl.ListFormat('en', { style: 'long', type: 'conjunction
     gap: 0.75rem;
   }
 
-  /* ── App cards ──────────────────────────────────────────────────────────
-     One neutral surface for every app, not the alternating ink/blue slabs that
-     were here before. Two apps of different faiths on one page should read as a
-     list of products; giving each its own themed full-width panel made them read
-     as a matched pair, which is exactly the impression to avoid. */
+  /* One neutral surface keeps the cards a product list, not a pairing. */
   .apps-section {
     padding-block: clamp(2rem, 4vw, 4rem) 0;
   }

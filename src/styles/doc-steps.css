@@ -2,9 +2,8 @@
  * Shared by every page that renders a numbered how-to: the studio-level
  * /delete-account and each app's own /<slug>/how-to-delete-account/.
  *
- * These rules used to live in a `<style is:global>` on the delete-account page.
- * Astro bundles page CSS per page, so a second page reusing the markup got the
- * markup and none of the styling — hence a real stylesheet both can import.
+ * Import this stylesheet on each page that uses the steps. Astro bundles page CSS
+ * per page, so reusing markup does not bring another page's inline styles along.
  */
 
 .applies {

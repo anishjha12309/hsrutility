@@ -6,16 +6,12 @@ import { APPS, LEGAL_DOCS, legalPath, type AppFact } from '../lib/site';
 /**
  * Two navs, one component.
  *
- * Unscoped it is the studio nav: Home, an Apps menu, Support. Scoped to an app it
- * becomes that app's own nav — Overview and that app's five legal documents, with
- * no route out to the studio and no mention of the other app. See LEGAL_DOCS in
- * lib/site.ts for why the sub-sites are kept apart.
+ * Studio nav shows Home, Apps and Support. App nav shows only that app's Overview
+ * and four policies. See LEGAL_DOCS in lib/site.ts for order.
  *
- * `data-nav` and `#mobile-menu` are load-bearing beyond this file: both Flutter
- * apps open the policy pages in an in-app WebView and inject
- * `.skip-link,[data-nav],#mobile-menu,footer.foot{display:none}` to strip the
- * site's chrome (`policy_screen.dart`, `_applyAppChrome`). Rename either hook and
- * every in-app policy suddenly renders with a website navbar on top of it.
+ * Preserve the in-app WebView hooks `.skip-link`, `[data-nav]`, `#mobile-menu` and
+ * `footer.foot` so site chrome stays hidden in policy readers. Check Arul's
+ * policy_screen.dart and the Passbook apps' PolicyWebChrome.kt before renaming.
  */
 interface Props {
   scope?: AppFact;

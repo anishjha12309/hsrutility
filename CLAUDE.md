@@ -1,8 +1,6 @@
 @AGENTS.md
 
-# CLAUDE.md — HSR Utility, Claude-only
-
 ## Claude Code
 
-- To ship: `/deploy` skill.
-- Files under `.claude/` stay under 80 lines, frontmatter included. Past it, cut or split into a reference file.
+- Use [`/deploy`](.claude/skills/deploy/SKILL.md) to ship or confirm the site release.
+- Keep each `.claude/` file under 80 lines including frontmatter. Split a whole topic into a reference file when needed.
