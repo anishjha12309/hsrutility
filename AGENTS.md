@@ -5,8 +5,8 @@ Astro 5 static site for `hsrutility.com`. The app registry lists Arul and Daily 
 ## Development and release
 
 - Develop with `npm run dev`. [All npm commands](package.json)
-- Before pushing `master`, run `npm run build` and `npm run preview`. Check the built pages locally because Cloudflare Pages builds and promotes every push to `master`. [Release checks](.claude/skills/deploy/SKILL.md)
-- Commit and push to the current branch, `master` included, when the task is finished and its checks pass. A push to `master` redeploys the live site, so push it only after `npm run build` and `npm run preview` pass. Use a one-line commit message. Never force-push. Teammates open pull requests and only the owner merges.
+- Under the global production exception named in [CLAUDE.md](CLAUDE.md), push `master` only after `npm run build` and `npm run preview` pass and you check the built pages locally. Cloudflare Pages promotes every push to `master`. [Release checks](.claude/skills/deploy/SKILL.md)
+- Commit and push to the current branch, `master` included, when the task is finished and its checks pass. Use a one-line commit message. Never force-push. Teammates open pull requests and only the owner merges.
 
 ## Site rules
 
