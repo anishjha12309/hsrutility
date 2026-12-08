@@ -455,7 +455,7 @@ export const DAILYPASSBOOK: AppFact = {
 };
 
 const passbookCloneSlug = 'alertpassbook';
-const passbookCloneName = 'AlertPassbook';
+const passbookCloneName = 'Daily Passbook';
 const passbookClonePackageId = 'com.hsrutility.alertpassbook';
 
 export const PASSBOOK_CLONE: AppFact = {
