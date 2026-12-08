@@ -378,7 +378,7 @@ const passbookFeatures = {
 
 export const DAILYPASSBOOK: AppFact = {
   slug: 'dailypassbook',
-  name: 'Daily Passbook',
+  name: 'AutoPay Tracker',
   category: 'Money management',
   applicationCategory: 'FinanceApplication',
   packageId: 'app.awaazpay.android',
@@ -388,13 +388,13 @@ export const DAILYPASSBOOK: AppFact = {
   // summaries, categories, backup and Alert Reliability — do not mention them.
   tagline: 'Your money, tracked without typing',
   description:
-    'Daily Passbook is an Android app that builds a passbook of your bank debits and credits from the transaction messages on your phone, tracks your UPI autopays and EMIs, and reminds you before each one is due.',
+    'AutoPay Tracker is an Android app that builds a passbook of your bank debits and credits from the transaction messages on your phone, tracks your UPI autopays and EMIs, and reminds you before each one is due.',
   status: 'live',
   statusLabel: 'Live on Google Play',
   playUrl: 'https://play.google.com/store/apps/details?id=app.awaazpay.android',
   icon: 'dailypassbook.png',
   iconAlt:
-    'Daily Passbook app icon — a white chat bubble with a cyan rupee sign, sound waves and a calendar check, on navy',
+    'AutoPay Tracker app icon — a white chat bubble with a green rupee sign, sound waves and a calendar check, on green',
   hue: '38 198 218',
   featuresHeading: 'Every payment, accounted for.',
   chips: ['10 languages', 'No ads', 'History stays on your phone'],
@@ -424,32 +424,32 @@ export const DAILYPASSBOOK: AppFact = {
     {
       file: 'dailypassbook-passbook',
       caption: 'One passbook',
-      alt: 'Daily Passbook screenshot: "A passbook that fills itself — Every debit and credit from your bank messages, by account", showing the Passbook screen with total credits and debits, account cards and a list of transactions.',
+      alt: 'AutoPay Tracker screenshot: "A passbook that fills itself — Every debit and credit from your bank messages, by account", showing the Passbook screen with total credits and debits, account cards and a list of transactions.',
     },
     {
       file: 'dailypassbook-autopays',
       caption: 'All your autopays',
-      alt: 'Daily Passbook screenshot: "All your AutoPays in one place — UPI mandates and subscriptions with due dates", showing the Your Autopays screen with voice settings, a monthly total, an upcoming-payments banner and each autopay with its due date.',
+      alt: 'AutoPay Tracker screenshot: "All your AutoPays in one place — UPI mandates and subscriptions with due dates", showing the Your Autopays screen with voice settings, a monthly total, an upcoming-payments banner and each autopay with its due date.',
     },
     {
       file: 'dailypassbook-transaction',
       caption: 'Full details',
-      alt: 'Daily Passbook screenshot: "Every detail, one tap away — Amount, reference and date for each payment", showing a Transaction Details dialog over the passbook.',
+      alt: 'AutoPay Tracker screenshot: "Every detail, one tap away — Amount, reference and date for each payment", showing a Transaction Details dialog over the passbook.',
     },
     {
       file: 'dailypassbook-upcoming',
       caption: 'Reminders before dues',
-      alt: 'Daily Passbook screenshot: "Reminded before every due date — No AutoPay, EMI or bill catches you off guard", showing the Upcoming Payments screen with a total, due dates, days left, and Dismiss and Mark Paid buttons.',
+      alt: 'AutoPay Tracker screenshot: "Reminded before every due date — No AutoPay, EMI or bill catches you off guard", showing the Upcoming Payments screen with a total, due dates, days left, and Dismiss and Mark Paid buttons.',
     },
     {
       file: 'dailypassbook-voice',
       caption: 'Spoken alerts',
-      alt: 'Daily Passbook screenshot: "Hear your money move — Each debit and credit spoken in your language", showing the Voice settings sheet with switches for credit, debit and upcoming-payment announcements and a voice language picker.',
+      alt: 'AutoPay Tracker screenshot: "Hear your money move — Each debit and credit spoken in your language", showing the Voice settings sheet with switches for credit, debit and upcoming-payment announcements and a voice language picker.',
     },
     {
       file: 'dailypassbook-languages',
       caption: '10 languages',
-      alt: 'Daily Passbook screenshot: "In your own language — The app and its voice in 10 Indian languages", showing the Select Language sheet with English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Punjabi.',
+      alt: 'AutoPay Tracker screenshot: "In your own language — The app and its voice in 10 Indian languages", showing the Select Language sheet with English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Punjabi.',
     },
   ],
 };

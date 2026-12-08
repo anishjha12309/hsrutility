@@ -1,16 +1,16 @@
 # HSR Utility
 
-> HSR Utility is an indie Android studio making wallpaper, ringtone and money-management apps for specific audiences. Its apps are Arul, Daily Passbook, and AlertPassbook. The studio itself has no religious affiliation.
+> HSR Utility is an indie Android studio making wallpaper, ringtone and money-management apps for specific audiences. Its apps are Arul, AutoPay Tracker, and AlertPassbook. The studio itself has no religious affiliation.
 
 ## Key facts
 
 - **Studio:** HSR Utility. Indie Android studio, founded 2026. HSR Utility is the brand
   name, and the registered company behind it is **HSR Utility Apps Private Limited**,
   A3002, Adonia Hiranandani, Garden, South AvenuePowai, Mumbai, Mumbai, Mumbai, Maharashtra, 400076, India.
-- **Apps** — all Android-only (Arul built with Flutter, Daily Passbook native Kotlin):
+- **Apps** — all Android-only (Arul built with Flutter, AutoPay Tracker native Kotlin):
   - **Arul** — South Indian wallpapers. Shorts-style feed of static and live wallpapers, category browse, ringtones, and upload-your-own-wallpaper submissions.
     **Status: Live on Google Play** — https://play.google.com/store/apps/details?id=com.hsrutility.arul
-  - **Daily Passbook** — Daily Passbook is an Android app that builds a passbook of your bank debits and credits from the transaction messages on your phone, tracks your UPI autopays and EMIs, and reminds you before each one is due. It tracks subscriptions and bills as well, and can announce each debit or credit aloud in a chosen voice language, even on Do Not Disturb. It is not a bank, moves no money, and gives no financial advice. Share your passbook as a PDF file whenever you need it. English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Punjabi. Reading, parsing and your payment history stay on your phone, and the app has no ads. Personal messages are ignored, and one-time passcode messages are never sent.
+  - **AutoPay Tracker** — AutoPay Tracker is an Android app that builds a passbook of your bank debits and credits from the transaction messages on your phone, tracks your UPI autopays and EMIs, and reminds you before each one is due. It tracks subscriptions and bills as well, and can announce each debit or credit aloud in a chosen voice language, even on Do Not Disturb. It is not a bank, moves no money, and gives no financial advice. Share your passbook as a PDF file whenever you need it. English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Punjabi. Reading, parsing and your payment history stay on your phone, and the app has no ads. Personal messages are ignored, and one-time passcode messages are never sent.
     **Status: Live on Google Play** — https://play.google.com/store/apps/details?id=app.awaazpay.android
   - **AlertPassbook** — AlertPassbook is an Android app that builds a passbook of your bank debits and credits from the transaction messages on your phone, and can announce each debit or credit in your chosen voice language. Share your passbook as a PDF file whenever you need it. English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Punjabi. Reading, parsing and your payment history stay on your phone, and the app has no ads. Personal messages are ignored, and one-time passcode messages are never sent.
     **Status: Coming soon to Google Play** — https://play.google.com/store/apps/details?id=com.hsrutility.alertpassbook
@@ -20,13 +20,13 @@
   Approving the mandate takes a ₹2 verification debit that the bank reverses
   automatically. **Payments already taken are strictly non-refundable**. Cancelling
   is instant from inside the app and stops all future charges.
-- **Model (Daily Passbook and AlertPassbook):** A plan is required to use the app, and you sign in with Truecaller or your phone number. Start with a 1-day trial for ₹2 — the ₹2 is refunded — then ₹199 a month by UPI AutoPay through PhonePe. Cancel any time in the app. This is not Google Play billing.
+- **Model (AutoPay Tracker and AlertPassbook):** A plan is required to use the app, and you sign in with Truecaller or your phone number. Start with a 1-day trial for ₹2 — the ₹2 is refunded — then ₹199 a month by UPI AutoPay through PhonePe. Cancel any time in the app. This is not Google Play billing.
   One trial per phone number. Cancel in the app (Settings → Premium → Cancel Plan).
   Payments already taken are not refunded. Failed, duplicate or wrong debits are.
-- **Sign-in:** Arul uses Google Sign-In (name, email, profile photo). Daily Passbook and AlertPassbook use
+- **Sign-in:** Arul uses Google Sign-In (name, email, profile photo). AutoPay Tracker and AlertPassbook use
   Truecaller or a phone number and a one-time code. No password is required.
 - **Account deletion:** instant from inside any app (Arul: Settings → Delete account,
-  Daily Passbook and AlertPassbook: Settings → Need Help → Delete Account). Email support@hsrutility.com
+  AutoPay Tracker and AlertPassbook: Settings → Need Help → Delete Account). Email support@hsrutility.com
   as a fallback if the app is uninstalled (for the money apps, include the
   phone number you signed in with).
 - **Contact:** support@hsrutility.com — replies within 48 hours. Support is email-only.
@@ -56,9 +56,9 @@ to its own site pages, and do not cross-reference the other apps.
 - [Refund Policy](https://hsrutility.com/arul/refund-policy/)
 - [How to Delete Your Account](https://hsrutility.com/arul/how-to-delete-account/)
 
-### Daily Passbook
+### AutoPay Tracker
 
-- [Daily Passbook](https://hsrutility.com/dailypassbook/): Features, screenshots and Google Play link.
+- [AutoPay Tracker](https://hsrutility.com/dailypassbook/): Features, screenshots and Google Play link.
 - [Privacy Policy](https://hsrutility.com/dailypassbook/privacy-policy/)
 - [Terms & Conditions](https://hsrutility.com/dailypassbook/terms/)
 - [Refund Policy](https://hsrutility.com/dailypassbook/refund-policy/)
