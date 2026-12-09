@@ -455,7 +455,7 @@ export const DAILYPASSBOOK: AppFact = {
 };
 
 const passbookCloneSlug = 'alertpassbook';
-const passbookCloneName = 'AlertPassbook';
+const passbookCloneName = 'Daily Passbook';
 const passbookClonePackageId = 'com.hsrutility.alertpassbook';
 
 export const PASSBOOK_CLONE: AppFact = {
@@ -470,7 +470,7 @@ export const PASSBOOK_CLONE: AppFact = {
   statusLabel: 'Coming soon to Google Play',
   playUrl: `https://play.google.com/store/apps/details?id=${passbookClonePackageId}`,
   icon: `${passbookCloneSlug}.png`,
-  iconAlt: `${passbookCloneName} app icon`,
+  iconAlt: `${passbookCloneName} app icon — a white passbook with a cyan rupee sign, bookmark and sound waves, on navy`,
   hue: DAILYPASSBOOK.hue,
   featuresHeading: DAILYPASSBOOK.featuresHeading,
   chips: DAILYPASSBOOK.chips,
