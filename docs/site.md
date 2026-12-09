@@ -2,6 +2,7 @@
 
 ## App routes and assets
 
+- Set `AppFact.hidden` to keep an app in code but out of the build. `APPS` drops hidden apps, `HAS_MONEY_APPS` gates money-app studio copy, and the app's own pages move to `src/pages/_<slug>/` so Astro skips them. To restore an app, remove the flag and rename its folder back. AutoPay Tracker and Daily Passbook are hidden now, so their legacy redirects lead to a 404.
 - Register each app in `APPS` so the studio home card and unscoped nav and footer follow the roster. The studio home, support, refund, account deletion, terms, privacy, cookie policy, 404 and `/llms.txt` use the app registry or its helpers. [App facts](../src/lib/site.ts)
 - Use `AppFact.category` for the app landing eyebrow and `pricing` for its closing section. The studio pricing strip groups all of `APPS` by `app.pricing.body`. The support FAQ still uses `wallpaperApps()` for wallpaper names. [App landing](../src/pages/%5Bapp%5D/index.astro), [studio home](../src/pages/index.astro), [support FAQ](../src/pages/support.astro)
 - Use each app's `applicationCategory` in JSON-LD. The studio home uses `APPS.map(appSchema)` so new apps join the same graph. [Schema](../src/lib/schema.ts)

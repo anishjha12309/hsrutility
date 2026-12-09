@@ -66,9 +66,9 @@ const noRefundFor = [
   <section>
     <p>
       This policy applies to premium subscriptions in every Android app published by
-      <strong>{LEGAL_NAME}</strong>, trading as HSR Utility. {allAppsPhrase()} also publish it under
-      their own address, naming the app and its package — those are the copies to cite in a store
-      listing or a support ticket:
+      <strong>{LEGAL_NAME}</strong>, trading as HSR Utility. {APPS.length === 1
+        ? `${APPS[0].name} also publishes it under its own address, naming the app and its package — that is the copy to cite in a store listing or a support ticket:`
+        : `${allAppsPhrase()} also publish it under their own address, naming the app and its package — those are the copies to cite in a store listing or a support ticket:`}
       {APPS.map((app, i) => (
         <>
           {i > 0 && ' · '}
@@ -129,8 +129,8 @@ const noRefundFor = [
     <ul>{noRefundFor.map((item) => <li>{item}</li>)}</ul>
     <p>
       Subscribing acknowledges this. In {wallpaperNames}, browsing and previewing are free and the
-      trial is free once per person; in {appNames(otherApps())}, the one-day trial's
-      {MANDATE_VERIFY_AMOUNT} is refunded and the trial is given once per phone number — precisely so the app can
+      trial is free once per person{otherApps().length > 0 && <>; in {appNames(otherApps())}, the one-day trial's
+      {MANDATE_VERIFY_AMOUNT} is refunded and the trial is given once per phone number</>} — precisely so the app can
       be judged before any money moves.
     </p>
     <p>

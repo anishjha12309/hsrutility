@@ -48,11 +48,6 @@ export const ADDRESS_LINES = [
   `${ADDRESS.addressLocality}, ${ADDRESS.addressRegion}, ${ADDRESS.postalCode}`,
 ];
 
-/** Canonical descriptor. Reused verbatim in copy and schema — entity resolution
- *  rewards exact repetition, and it keeps the two from drifting. */
-export const ORG_DESCRIPTION =
-  'HSR Utility is an indie Android studio making wallpaper, ringtone and money-management apps for specific audiences.';
-
 export const abs = (path: string) => new URL(path, SITE_URL).href;
 
 export type AppStatus = 'live' | 'coming-soon';
@@ -82,6 +77,8 @@ export interface AppFact {
   description: string;
   status: AppStatus;
   statusLabel: string;
+  /** Kept in code but left out of the built site. Its pages live under src/pages/_<slug>/. */
+  hidden?: boolean;
   playUrl?: string;
   icon: string;
   iconAlt: string;
@@ -378,6 +375,7 @@ const passbookFeatures = {
 
 export const DAILYPASSBOOK: AppFact = {
   slug: 'dailypassbook',
+  hidden: true,
   name: 'AutoPay Tracker',
   category: 'Money management',
   applicationCategory: 'FinanceApplication',
@@ -460,6 +458,7 @@ const passbookClonePackageId = 'com.hsrutility.alertpassbook';
 
 export const PASSBOOK_CLONE: AppFact = {
   slug: passbookCloneSlug,
+  hidden: true,
   name: passbookCloneName,
   category: DAILYPASSBOOK.category,
   applicationCategory: DAILYPASSBOOK.applicationCategory,
@@ -483,7 +482,19 @@ export const PASSBOOK_CLONE: AppFact = {
   ogImage: false,
 };
 
-export const APPS: AppFact[] = [ARUL, DAILYPASSBOOK, PASSBOOK_CLONE];
+export const ALL_APPS: AppFact[] = [ARUL, DAILYPASSBOOK, PASSBOOK_CLONE];
+
+/** The apps the built site shows. */
+export const APPS: AppFact[] = ALL_APPS.filter((a) => !a.hidden);
+
+/** False while every money app is hidden, so studio copy drops money-app lines. */
+export const HAS_MONEY_APPS = APPS.some((a) => a.legal === undefined);
+
+/** Canonical descriptor. Reused verbatim in copy and schema — entity resolution
+ *  rewards exact repetition, and it keeps the two from drifting. */
+export const ORG_DESCRIPTION = HAS_MONEY_APPS
+  ? 'HSR Utility is an indie Android studio making wallpaper, ringtone and money-management apps for specific audiences.'
+  : 'HSR Utility is an indie Android studio making wallpaper and ringtone apps for specific audiences.';
 
 /* ── Copy helpers ─────────────────────────────────────────────────────────────
    Everything that would otherwise bake the app count into a sentence. */

@@ -9,6 +9,7 @@ import {
   ADDRESS_LINES,
   DAILYPASSBOOK,
   PASSBOOK_CLONE,
+  APPS,
   appNames,
   appNamesOr,
   liveApps,
@@ -32,38 +33,40 @@ import {
 const wallpaperNames = appNames(wallpaperApps());
 const moneyApps = otherApps();
 const moneyAppNames = appNames(moneyApps);
+const hasMoney = moneyApps.length > 0;
+const shown = (app: { slug: string }) => APPS.some((a) => a.slug === app.slug);
 
 const faqs = [
   {
     q: 'What is HSR Utility?',
-    a: `HSR Utility is an indie Android studio. Its apps are ${appNames()}. The studio itself has no religious affiliation.`,
+    a: `HSR Utility is an indie Android studio. Its ${APPS.length === 1 ? 'app is' : 'apps are'} ${appNames()}. The studio itself has no religious affiliation.`,
   },
   {
     q: 'What is Arul?',
     a: 'Arul offers South Indian devotional wallpapers and ringtones in a shorts-style feed, browsable across six collections (Amman, Ayyappan, Murugan, Perumal, Sivan and Temples), in six Indian languages. You can submit your own wallpaper from inside the app.',
   },
-  {
+  shown(DAILYPASSBOOK) && {
     q: `What is ${DAILYPASSBOOK.name}?`,
     a: `${DAILYPASSBOOK.name} keeps track of your money without typing anything. It builds a passbook of your bank debits and credits from the transaction messages on your phone, finds your UPI autopays, EMIs, subscriptions and bills, and reminds you before each one is due. It can also announce each debit or credit aloud in your chosen voice language. It is available in English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Punjabi. It is not a bank, does not move money and does not give financial advice.`,
     link: { label: `Get ${DAILYPASSBOOK.name} on Google Play`, href: DAILYPASSBOOK.playUrl as string, external: true },
   },
-  {
+  shown(PASSBOOK_CLONE) && {
     q: `What is ${PASSBOOK_CLONE.name}?`,
     a: PASSBOOK_CLONE.description,
     link: { label: `More about ${PASSBOOK_CLONE.name}`, href: `/${PASSBOOK_CLONE.slug}` },
   },
   {
     q: 'Are the apps on the Google Play Store?',
-    a: `${appNames(liveApps())} are live on Google Play now.`,
+    a: `${appNames(liveApps())} ${liveApps().length === 1 ? 'is' : 'are'} live on Google Play now.`,
     link: { label: 'Get Arul on Google Play', href: 'https://play.google.com/store/apps/details?id=com.hsrutility.arul', external: true },
   },
   {
     q: 'Are the apps free?',
-    a: `${wallpaperNames}: yes — browsing and previewing every wallpaper and ringtone is completely free. An optional premium plan unlocks applying and sharing wallpapers, and setting ringtones. Setting up the UPI AutoPay mandate involves a small verification debit (currently ₹2) that is reversed automatically. ${moneyApps.map((app) => `${app.name}: ${app.pricing.body}`).join(' ')}`,
+    a: `${wallpaperNames}: yes — browsing and previewing every wallpaper and ringtone is completely free. An optional premium plan unlocks applying and sharing wallpapers, and setting ringtones. Setting up the UPI AutoPay mandate involves a small verification debit (currently ₹2) that is reversed automatically.${hasMoney ? ' ' : ''}${moneyApps.map((app) => `${app.name}: ${app.pricing.body}`).join(' ')}`,
   },
   {
     q: 'How do I sign in?',
-    a: `${wallpaperNames} uses Sign in with Google. ${moneyAppNames} use Truecaller or a phone number and a one-time code. None of the apps asks for a password.`,
+    a: `${wallpaperNames} uses Sign in with Google.${hasMoney ? ` ${moneyAppNames} use Truecaller or a phone number and a one-time code.` : ''} None of the apps asks for a password.`,
   },
   {
     q: 'How do I report a bug or request a feature?',
@@ -71,17 +74,17 @@ const faqs = [
   },
   {
     q: 'How do I delete my account and data?',
-    a: `You can delete your account and data instantly from inside any of our apps (${wallpaperNames}: ${wallpaperApps()[0].deletePath}; ${moneyApps.map((app) => `${app.name}: ${app.deletePath}`).join('; ')}), or request it by email if you have already uninstalled. Our Delete My Account page has the full steps.`,
+    a: `You can delete your account and data instantly from inside any of our apps (${wallpaperNames}: ${wallpaperApps()[0].deletePath}${moneyApps.map((app) => `; ${app.name}: ${app.deletePath}`).join('')}), or request it by email if you have already uninstalled. Our Delete My Account page has the full steps.`,
     link: { label: 'Go to Delete My Account', href: '/delete-account' },
   },
   {
     q: 'Which Android versions are supported?',
-    a: `${wallpaperNames} ${wallpaperApps().length === 1 ? 'supports' : 'support'} Android 7.0 (Nougat) and above; ${moneyAppNames} need Android 8.0 (Oreo) or newer. We recommend keeping your device updated for the best experience.`,
+    a: `${wallpaperNames} ${wallpaperApps().length === 1 ? 'supports' : 'support'} Android 7.0 (Nougat) and above${hasMoney ? `; ${moneyAppNames} need Android 8.0 (Oreo) or newer` : ''}. We recommend keeping your device updated for the best experience.`,
   },
-];
+].filter((faq) => faq !== false);
 
 const description =
-  `Answers to common questions about ${appNames()} — wallpapers, ringtones, payment tracking, sign-in, and account help — plus how to contact HSR Utility support. We reply within 48 hours.`;
+  `Answers to common questions about ${appNames()} — wallpapers, ringtones, ${hasMoney ? 'payment tracking, ' : ''}sign-in, and account help — plus how to contact HSR Utility support. We reply within 48 hours.`;
 
 const structuredData = [
   organizationSchema,

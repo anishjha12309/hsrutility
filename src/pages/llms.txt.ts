@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import {
   ADDRESS_LINES, APPS, ARUL, DAILYPASSBOOK, LEGAL_DOCS, LEGAL_NAME, MANDATE_VERIFY_AMOUNT,
   MONTHLY_PRICE, ORG_DESCRIPTION, PAYMENT_PROVIDER, SITE_URL, SUPPORT_EMAIL, abs, appNames, legalPath,
-  otherApps,
+  otherApps, HAS_MONEY_APPS,
 } from '../lib/site';
 
 const moneyApps = appNames(otherApps());
@@ -27,14 +27,14 @@ const appSections = APPS.map((app) => {
 
 export const GET: APIRoute = () => new Response(`# HSR Utility
 
-> ${ORG_DESCRIPTION} Its apps are ${appNames()}. The studio itself has no religious affiliation.
+> ${ORG_DESCRIPTION} Its ${APPS.length === 1 ? 'app is' : 'apps are'} ${appNames()}. The studio itself has no religious affiliation.
 
 ## Key facts
 
 - **Studio:** HSR Utility. Indie Android studio, founded 2026. HSR Utility is the brand
   name, and the registered company behind it is **${LEGAL_NAME}**,
   ${ADDRESS_LINES.join(' ')}, India.
-- **Apps** — all Android-only (${ARUL.name} built with Flutter, ${DAILYPASSBOOK.name} native Kotlin):
+- **Apps** — all Android-only (${ARUL.name} built with Flutter${HAS_MONEY_APPS ? `, ${DAILYPASSBOOK.name} native Kotlin` : ''}):
 ${appListings}
 - **Model (${ARUL.name}):** browsing and previewing is always free. Applying wallpapers, setting
   ringtones and sharing are premium — ${MONTHLY_PRICE}/month, billed via a ${PAYMENT_PROVIDER} UPI AutoPay
@@ -42,15 +42,16 @@ ${appListings}
   Approving the mandate takes a ${MANDATE_VERIFY_AMOUNT} verification debit that the bank reverses
   automatically. **Payments already taken are strictly non-refundable**. Cancelling
   is instant from inside the app and stops all future charges.
-- **Model (${moneyApps}):** ${DAILYPASSBOOK.pricing.body} This is not Google Play billing.
+${HAS_MONEY_APPS ? `- **Model (${moneyApps}):** ${DAILYPASSBOOK.pricing.body} This is not Google Play billing.
   One trial per phone number. Cancel in the app (${DAILYPASSBOOK.cancelPath}).
   Payments already taken are not refunded. Failed, duplicate or wrong debits are.
-- **Sign-in:** ${ARUL.name} uses Google Sign-In (name, email, profile photo). ${moneyApps} use
-  Truecaller or a phone number and a one-time code. No password is required.
-- **Account deletion:** instant from inside any app (${ARUL.name}: ${ARUL.deletePath},
+` : ''}- **Sign-in:** ${ARUL.name} uses Google Sign-In (name, email, profile photo).${HAS_MONEY_APPS ? ` ${moneyApps} use
+  Truecaller or a phone number and a one-time code.` : ''} No password is required.
+- **Account deletion:** instant from inside ${HAS_MONEY_APPS ? `any app (${ARUL.name}: ${ARUL.deletePath},
   ${moneyApps}: ${DAILYPASSBOOK.deletePath}). Email ${SUPPORT_EMAIL}
   as a fallback if the app is uninstalled (for the money apps, include the
-  phone number you signed in with).
+  phone number you signed in with).` : `the app (${ARUL.deletePath}). Email ${SUPPORT_EMAIL}
+  as a fallback if the app is uninstalled.`}
 - **Contact:** ${SUPPORT_EMAIL} — replies within 48 hours. Support is email-only.
 - **This website:** no analytics, no cookies, no third-party requests of any kind.
 

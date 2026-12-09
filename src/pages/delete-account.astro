@@ -23,6 +23,7 @@ import { organizationSchema, websiteSchema, breadcrumbSchema, webPageSchema } fr
  */
 const wallpaperNames = appNames(wallpaperApps());
 const moneyAppNames = appNames(otherApps());
+const hasMoney = otherApps().length > 0;
 
 const description =
   `How to permanently delete your ${appNamesOr()} account and data — instantly in the app, or by email as a fallback.`;
@@ -51,8 +52,8 @@ const moneyAppInAppSteps = [
 
 const emailSteps = [
   `Send an email to <!--email_off--><a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a><!--/email_off--> with the subject line naming the app you use: <span class="mono-inline">Delete my account — ${appNamesOr()}</span>`,
-  `For ${wallpaperNames}, include the <strong>Google account email</strong> you used to sign in. For ${moneyAppNames}, include the <strong>phone number</strong> you used to sign in. Older ${DAILYPASSBOOK.name} accounts that signed in with Google can write from that Google email instead.`,
-  `We process it within <strong>7 business days</strong> (${moneyAppNames}: within 7 days) and email you a confirmation.`,
+  `For ${wallpaperNames}, include the <strong>Google account email</strong> you used to sign in.` + (hasMoney ? ` For ${moneyAppNames}, include the <strong>phone number</strong> you used to sign in. Older ${DAILYPASSBOOK.name} accounts that signed in with Google can write from that Google email instead.` : ''),
+  `We process it within <strong>7 business days</strong>${hasMoney ? ` (${moneyAppNames}: within 7 days)` : ''} and email you a confirmation.`,
 ];
 
 /**
@@ -131,6 +132,7 @@ const retained = [
         </li>
       ))}
     </ol>
+    {hasMoney && (<>
     <p style="margin-top:1.5rem"><strong>{moneyAppNames}</strong> ({DAILYPASSBOOK.deletePath}):</p>
     <ol class="steps">
       {moneyAppInAppSteps.map((step) => (
@@ -140,6 +142,7 @@ const retained = [
         </li>
       ))}
     </ol>
+    </>)}
   </section>
 
   {/* ── Fallback: email ──────────────────────────────────────────────────── */}
@@ -189,6 +192,7 @@ const retained = [
     <ul>
       {deleted.map((item) => <li>{item}</li>)}
     </ul>
+    {hasMoney && (<>
     <p><strong>{moneyAppNames}:</strong></p>
     <ul>
       {moneyAppDeleted.map((item) => <li>{item}</li>)}
@@ -197,6 +201,7 @@ const retained = [
       Your bank messages and history on your phone are not touched; remove the app to
       clear them.
     </p>
+    </>)}
   </section>
 
   <section>
@@ -211,12 +216,12 @@ const retained = [
         </div>
       ))}
     </div>
-    <p style="margin-top:1rem">
+    {hasMoney && <p style="margin-top:1rem">
       <strong>{moneyAppNames}:</strong> a one-way code of your sign-in identity is kept after
       deletion if you had used the free trial, so the trial is not given twice; it cannot be turned
       back into your identity. Our server deletes the analytics ids it kept; the analytics companies
       keep what they already received under their own retention rules.
-    </p>
+    </p>}
   </section>
 
   <section>
@@ -230,16 +235,16 @@ const retained = [
       To stop future charges while keeping premium to the end of the period, cancel instead — Settings
       → your plan → Cancel — and delete later if you still want to.
     </p>
-    <p>
+    {hasMoney && <p>
       In {moneyAppNames}, deleting your account cancels your plan first, so there are no more debits.
       Premium ends at once, and the rest of the paid period is lost. To keep it to the end of the
       period, cancel instead — {DAILYPASSBOOK.cancelPath}.
-    </p>
+    </p>}
   </section>
 
   <section>
     <h2 id="per-app">What data our apps store</h2>
-    <p>
+    {hasMoney && <p>
       {wallpaperApps().length === 1 ? (
         <>{moneyAppNames} are money apps and store different data from {wallpaperNames}.</>
       ) : (
@@ -248,7 +253,7 @@ const retained = [
           content they offer. {moneyAppNames} are money apps and store different data.
         </>
       )}
-    </p>
+    </p>}
     {APPS.map((app) => (
       <div class="doc-card">
         <p class="doc-card-title">{app.name}</p>

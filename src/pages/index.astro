@@ -2,11 +2,12 @@
 import Layout from '../layouts/Layout.astro';
 import SplitText from '../components/SplitText.astro';
 import AppIcon from '../components/AppIcon.astro';
-import { APPS, appNames } from '../lib/site';
+import { APPS, HAS_MONEY_APPS, appNames } from '../lib/site';
 import { organizationSchema, websiteSchema, appSchema, webPageSchema } from '../lib/schema';
 
-const description =
-  'HSR Utility is an indie Android studio making wallpaper, ringtone and money-management apps for specific audiences — still and live wallpapers, curated ringtones, and a passbook of your bank payments with autopay and EMI reminders.';
+const description = HAS_MONEY_APPS
+  ? 'HSR Utility is an indie Android studio making wallpaper, ringtone and money-management apps for specific audiences — still and live wallpapers, curated ringtones, and a passbook of your bank payments with autopay and EMI reminders.'
+  : 'HSR Utility is an indie Android studio making wallpaper and ringtone apps for specific audiences — still and live wallpapers and curated ringtones.';
 
 const structuredData = [
   organizationSchema,
@@ -20,7 +21,7 @@ const structuredData = [
 ];
 
 /** What the studio actually ships, as hero chips. */
-const heroChips = ['Wallpapers', 'Live wallpapers', 'Ringtones', 'Money tracking', 'Payment reminders'];
+const heroChips = ['Wallpapers', 'Live wallpapers', 'Ringtones', ...(HAS_MONEY_APPS ? ['Money tracking', 'Payment reminders'] : [])];
 
 /**
  * Pricing differs by app, so the trust strip states each app's own line, grouped
@@ -58,8 +59,9 @@ const listFormat = new Intl.ListFormat('en', { style: 'long', type: 'conjunction
         <div class="hero-tail" data-hero-tail style="--ti:0">
           <p class="lede hero-lede">
             Wallpaper and ringtone apps for people whose faith and culture deserve better
-            than whatever shipped on the phone, curated by hand — and money apps that keep
-            every bank payment in one passbook.
+            than whatever shipped on the phone, curated by hand{HAS_MONEY_APPS
+              ? ' — and money apps that keep every bank payment in one passbook.'
+              : '.'}
           </p>
 
           <div class="hero-actions">
@@ -155,8 +157,9 @@ const listFormat = new Intl.ListFormat('en', { style: 'long', type: 'conjunction
       <div class="strip-item">
         <dt class="strip-title">No analytics. No cookies.</dt>
         <dd class="strip-body">
-          This site makes no third-party requests of any kind, and the apps’ reminders are
-          worked out on your phone.
+          This site makes no third-party requests of any kind{HAS_MONEY_APPS
+            ? ', and the apps’ reminders are worked out on your phone.'
+            : '.'}
         </dd>
       </div>
       <div class="strip-item">
