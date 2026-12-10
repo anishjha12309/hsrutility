@@ -375,7 +375,6 @@ const passbookFeatures = {
 
 export const DAILYPASSBOOK: AppFact = {
   slug: 'dailypassbook',
-  hidden: true,
   name: 'AutoPay Tracker',
   category: 'Money management',
   applicationCategory: 'FinanceApplication',
@@ -458,7 +457,6 @@ const passbookClonePackageId = 'com.hsrutility.alertpassbook';
 
 export const PASSBOOK_CLONE: AppFact = {
   slug: passbookCloneSlug,
-  hidden: true,
   name: passbookCloneName,
   category: DAILYPASSBOOK.category,
   applicationCategory: DAILYPASSBOOK.applicationCategory,
