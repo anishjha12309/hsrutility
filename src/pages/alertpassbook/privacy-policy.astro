@@ -67,6 +67,7 @@ const analyticsCompanies = [
 
 const analyticsData = [
   'App events: signing up, opening the paywall, starting checkout, starting the trial, and a purchase.',
+  'When the plan screen opens, the app tells PostHog which UPI apps it offered you. The UPI app you pick is sent with the checkout and trial events to Google Analytics, PostHog and Meta.',
   `For a purchase: its value (for example ${MONTHLY_PRICE}), the currency and the order id.`,
   `From our server, to PostHog only: what happens to your plan after checkout. That is a failed ${MANDATE_VERIFY_AMOUNT} setup or ${MONTHLY_PRICE} debit with its order id and ${PAYMENT_PROVIDER}’s reason code, a cancel and where it came from, a pause, a resume and the plan ending. Each says whether you had paid ${MONTHLY_PRICE} yet and which UPI app you picked.`,
   'When you delete your account, our server tells PostHog that your account id was deleted, with no other detail.',
@@ -168,10 +169,9 @@ const retention = [
       Each company keeps what it gets under its own retention rules.
     </p>
     <p>
-      Analytics start when you agree at sign-in. An anonymous first-open event can go to PostHog
-      before sign-in. There is no switch for it: deleting your account stops it, and our server then
-      deletes the three ids it kept. You can also reset or delete your advertising ID in your
-      phone’s Google settings.
+      Analytics start when you agree at sign-in. Before sign-in, two anonymous events can go to PostHog: the first open, and whether Truecaller’s sign-in sheet opened and how it closed. There is no switch for it: deleting your
+      account stops it, and our server then deletes the three ids it kept. You can also reset or
+      delete your advertising ID in your phone’s Google settings.
     </p>
   </section>
 
