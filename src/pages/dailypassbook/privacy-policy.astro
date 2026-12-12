@@ -17,7 +17,7 @@ import { organizationSchema, websiteSchema, breadcrumbSchema, webPageSchema } fr
  */
 
 const app = DAILYPASSBOOK;
-const lastUpdated = '5 December 2026';
+const lastUpdated = '12 December 2026';
 
 const description = `Privacy policy for ${app.name}: what stays on your phone, what the app sends to our server, payments, analytics, masking, how long data is kept, and how to delete your account.`;
 
@@ -74,6 +74,8 @@ const analyticsCompanies = [
 const analyticsData = [
   'App events: signing up, opening the paywall, starting checkout, starting the trial, and a purchase.',
   'For a purchase: its value (for example ₹199), the currency and the order id.',
+  'From our server, to PostHog only: what happens to your plan after checkout. That is a failed ₹2 setup or ₹199 debit with its order id and PhonePe’s reason code, a cancel and where it came from, a pause, a resume and the plan ending. Each says whether you had paid ₹199 yet and which UPI app you picked.',
+  'When you delete your account, our server tells PostHog that your account id was deleted, with no other detail.',
   'Three ids: the Firebase app instance id, Meta’s install id, and your phone’s advertising ID. The advertising ID is never sent if you limited ad tracking on your phone.',
   'Device details: phone model, Android version, app version and app language (to Meta, with purchase events).',
   'PostHog also gets your AutoPay Tracker account id.',
