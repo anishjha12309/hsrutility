@@ -19,7 +19,6 @@ import {
   ORG_DESCRIPTION,
   abs,
   ARUL,
-  DAILYPASSBOOK,
   type AppFact,
 } from './site';
 
@@ -81,7 +80,6 @@ export const appSchema = (app: AppFact) => ({
 });
 
 export const arulAppSchema = appSchema(ARUL);
-export const dailypassbookAppSchema = appSchema(DAILYPASSBOOK);
 
 type Crumb = { name: string; path?: string };
 

@@ -13,16 +13,13 @@ import {
   legalPath,
   allAppsPhrase,
   appNames,
-  otherApps,
   wallpaperApps,
 } from '../lib/site';
 import { organizationSchema, websiteSchema, breadcrumbSchema, webPageSchema } from '../lib/schema';
 
 /**
  * State the studio's no-refund position on payments already taken. Use the scoped
- * policy in store fields because it identifies the app and package. Keep wallpaper
- * premium separate from a required money-app plan. Read each app's pricing and
- * in-app cancel route from app.pricing and app.cancelPath.
+ * policy in store fields because it identifies the app and package.
  */
 const wallpapers = wallpaperApps();
 const wallpaperNames = appNames(wallpapers);
@@ -85,9 +82,6 @@ const noRefundFor = [
       wallpapers and setting ringtones, at <strong>{MONTHLY_PRICE} per month</strong>, renewing until
       cancelled.
     </p>
-    {otherApps().map((app) => (
-      <p><strong>{app.name}:</strong> {app.pricing.body}</p>
-    ))}
     <div class="doc-card">
       <p class="doc-card-title">UPI Autopay, not the Google Play Store</p>
       <p>
@@ -110,7 +104,6 @@ const noRefundFor = [
     <h2 id="cancel">2. Cancelling</h2>
     <p>
       In {wallpaperNames}: {wallpapers[0].cancelPath}.
-      {otherApps().map((app) => <>In {app.name}: {app.cancelPath}. </>)}
       It takes effect at once and needs no reason. A mandate can also be paused or revoked from the UPI
       app you approved it in.
     </p>
@@ -129,8 +122,7 @@ const noRefundFor = [
     <ul>{noRefundFor.map((item) => <li>{item}</li>)}</ul>
     <p>
       Subscribing acknowledges this. In {wallpaperNames}, browsing and previewing are free and the
-      trial is free once per person{otherApps().length > 0 && <>; in {appNames(otherApps())}, the one-day trial's
-      {MANDATE_VERIFY_AMOUNT} is refunded and the trial is given once per phone number</>} — precisely so the app can
+      trial is free once per person — precisely so the app can
       be judged before any money moves.
     </p>
     <p>

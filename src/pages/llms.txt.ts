@@ -1,22 +1,17 @@
 import type { APIRoute } from 'astro';
 import {
-  ADDRESS_LINES, APPS, ARUL, DAILYPASSBOOK, LEGAL_DOCS, LEGAL_NAME, MANDATE_VERIFY_AMOUNT,
+  ADDRESS_LINES, APPS, ARUL, LEGAL_DOCS, LEGAL_NAME, MANDATE_VERIFY_AMOUNT,
   MONTHLY_PRICE, ORG_DESCRIPTION, PAYMENT_PROVIDER, SITE_URL, SUPPORT_EMAIL, abs, appNames, legalPath,
-  otherApps, HAS_MONEY_APPS,
 } from '../lib/site';
 
-const moneyApps = appNames(otherApps());
 const statusLine = (app: (typeof APPS)[number]) =>
   `**Status: ${app.statusLabel}**${app.playUrl ? ` — ${app.playUrl}` : ''}`;
 
 const appListings = APPS.map((app) => {
   const detail = app === ARUL
     ? 'South Indian wallpapers. Shorts-style feed of static and live wallpapers, category browse, ringtones, and upload-your-own-wallpaper submissions.'
-    : app === DAILYPASSBOOK
-      ? `${app.description} It tracks subscriptions and bills as well, and can announce each debit or credit aloud in a chosen voice language, even on Do Not Disturb. It is not a bank, moves no money, and gives no financial advice.`
-      : app.description;
-  const extras = app.legal ? '' : ` ${app.features.filter(({ title }) => ['Export your passbook', 'Ten languages', 'Your history stays on your phone'].includes(title)).map(({ body }) => body).join(' ')}`;
-  return `  - **${app.name}** — ${detail}${extras}\n    ${statusLine(app)}`;
+    : app.description;
+  return `  - **${app.name}** — ${detail}\n    ${statusLine(app)}`;
 }).join('\n');
 
 const appSections = APPS.map((app) => {
@@ -34,7 +29,7 @@ export const GET: APIRoute = () => new Response(`# HSR Utility
 - **Studio:** HSR Utility. Indie Android studio, founded 2026. HSR Utility is the brand
   name, and the registered company behind it is **${LEGAL_NAME}**,
   ${ADDRESS_LINES.join(' ')}, India.
-- **Apps** — all Android-only (${ARUL.name} built with Flutter${HAS_MONEY_APPS ? `, ${DAILYPASSBOOK.name} native Kotlin` : ''}):
+- **Apps** — all Android-only (${ARUL.name} built with Flutter):
 ${appListings}
 - **Model (${ARUL.name}):** browsing and previewing is always free. Applying wallpapers, setting
   ringtones and sharing are premium — ${MONTHLY_PRICE}/month, billed via a ${PAYMENT_PROVIDER} UPI AutoPay
@@ -42,16 +37,9 @@ ${appListings}
   Approving the mandate takes a ${MANDATE_VERIFY_AMOUNT} verification debit that the bank reverses
   automatically. **Payments already taken are strictly non-refundable**. Cancelling
   is instant from inside the app and stops all future charges.
-${HAS_MONEY_APPS ? `- **Model (${moneyApps}):** ${DAILYPASSBOOK.pricing.body} This is not Google Play billing.
-  One trial per phone number. Cancel in the app (${DAILYPASSBOOK.cancelPath}).
-  Payments already taken are not refunded. Failed, duplicate or wrong debits are.
-` : ''}- **Sign-in:** ${ARUL.name} uses Google Sign-In (name, email, profile photo).${HAS_MONEY_APPS ? ` ${moneyApps} use
-  Truecaller or a phone number and a one-time code.` : ''} No password is required.
-- **Account deletion:** instant from inside ${HAS_MONEY_APPS ? `any app (${ARUL.name}: ${ARUL.deletePath},
-  ${moneyApps}: ${DAILYPASSBOOK.deletePath}). Email ${SUPPORT_EMAIL}
-  as a fallback if the app is uninstalled (for the money apps, include the
-  phone number you signed in with).` : `the app (${ARUL.deletePath}). Email ${SUPPORT_EMAIL}
-  as a fallback if the app is uninstalled.`}
+- **Sign-in:** ${ARUL.name} uses Google Sign-In (name, email, profile photo). No password is required.
+- **Account deletion:** instant from inside the app (${ARUL.deletePath}). Email ${SUPPORT_EMAIL}
+  as a fallback if the app is uninstalled.
 - **Contact:** ${SUPPORT_EMAIL} — replies within 48 hours. Support is email-only.
 - **This website:** no analytics, no cookies, no third-party requests of any kind.
 

@@ -8,22 +8,17 @@ import {
   LEGAL_NAME,
   ADDRESS_LINES,
   APPS,
-  DAILYPASSBOOK,
   appNames,
   appNamesOr,
-  otherApps,
   wallpaperApps,
 } from '../lib/site';
 import { organizationSchema, websiteSchema, breadcrumbSchema, webPageSchema } from '../lib/schema';
 
 /**
  * For Play review, lead with instant in-app deletion, give email as the fallback
- * and split deleted data from retained data with real retention periods. Scope the
- * wallpaper and money-app steps and lists to their own policies.
+ * and split deleted data from retained data with real retention periods.
  */
 const wallpaperNames = appNames(wallpaperApps());
-const moneyAppNames = appNames(otherApps());
-const hasMoney = otherApps().length > 0;
 
 const description =
   `How to permanently delete your ${appNamesOr()} account and data — instantly in the app, or by email as a fallback.`;
@@ -45,15 +40,10 @@ const inAppSteps = [
   'Confirm. Your account and data are deleted <strong>immediately</strong>, your subscription and its UPI mandate are cancelled, and you are signed out. If we cannot reach the payment provider to cancel the mandate, the deletion is refused outright rather than half-applied — nothing is deleted and you can try again.',
 ];
 
-const moneyAppInAppSteps = [
-  'Open the app, go to <strong>Settings</strong> and open the <strong>“Need Help?”</strong> section.',
-  'Tap <strong>Delete Account</strong> and confirm. Your plan is cancelled first, then your account is erased straight away. It cannot be undone.',
-];
-
 const emailSteps = [
   `Send an email to <!--email_off--><a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a><!--/email_off--> with the subject line naming the app you use: <span class="mono-inline">Delete my account — ${appNamesOr()}</span>`,
-  `For ${wallpaperNames}, include the <strong>Google account email</strong> you used to sign in.` + (hasMoney ? ` For ${moneyAppNames}, include the <strong>phone number</strong> you used to sign in. Older ${DAILYPASSBOOK.name} accounts that signed in with Google can write from that Google email instead.` : ''),
-  `We process it within <strong>7 business days</strong>${hasMoney ? ` (${moneyAppNames}: within 7 days)` : ''} and email you a confirmation.`,
+  `For ${wallpaperNames}, include the <strong>Google account email</strong> you used to sign in.`,
+  `We process it within <strong>7 business days</strong> and email you a confirmation.`,
 ];
 
 /**
@@ -68,14 +58,6 @@ const deleted = [
   'Any content you submitted that has not yet been published',
   'The analytics and advertising identifiers linked to your account on that device',
   'All locally cached app data, upon uninstalling the app',
-];
-
-/** From Daily Passbook's how-to-delete-account page. */
-const moneyAppDeleted = [
-  'Your account and profile: phone number, name if Truecaller shared it, and account ID',
-  'Your device records and sign-in sessions',
-  'Every masked bank-message copy you shared',
-  'Your subscription records (status, ids, debit count and amounts), erased with the account',
 ];
 
 const retained = [
@@ -132,17 +114,6 @@ const retained = [
         </li>
       ))}
     </ol>
-    {hasMoney && (<>
-    <p style="margin-top:1.5rem"><strong>{moneyAppNames}</strong> ({DAILYPASSBOOK.deletePath}):</p>
-    <ol class="steps">
-      {moneyAppInAppSteps.map((step) => (
-        <li>
-          <span class="step-num accent" aria-hidden="true"></span>
-          <span set:html={step} />
-        </li>
-      ))}
-    </ol>
-    </>)}
   </section>
 
   {/* ── Fallback: email ──────────────────────────────────────────────────── */}
@@ -192,16 +163,6 @@ const retained = [
     <ul>
       {deleted.map((item) => <li>{item}</li>)}
     </ul>
-    {hasMoney && (<>
-    <p><strong>{moneyAppNames}:</strong></p>
-    <ul>
-      {moneyAppDeleted.map((item) => <li>{item}</li>)}
-    </ul>
-    <p>
-      Your bank messages and history on your phone are not touched; remove the app to
-      clear them.
-    </p>
-    </>)}
   </section>
 
   <section>
@@ -216,12 +177,6 @@ const retained = [
         </div>
       ))}
     </div>
-    {hasMoney && <p style="margin-top:1rem">
-      <strong>{moneyAppNames}:</strong> a one-way code of your sign-in identity is kept after
-      deletion if you had used the free trial, so the trial is not given twice; it cannot be turned
-      back into your identity. Our server deletes the analytics ids it kept; the analytics companies
-      keep what they already received under their own retention rules.
-    </p>}
   </section>
 
   <section>
@@ -235,43 +190,18 @@ const retained = [
       To stop future charges while keeping premium to the end of the period, cancel instead — Settings
       → your plan → Cancel — and delete later if you still want to.
     </p>
-    {hasMoney && <p>
-      In {moneyAppNames}, deleting your account cancels your plan first, so there are no more debits.
-      Premium ends at once, and the rest of the paid period is lost. To keep it to the end of the
-      period, cancel instead — {DAILYPASSBOOK.cancelPath}.
-    </p>}
   </section>
 
   <section>
     <h2 id="per-app">What data our apps store</h2>
-    {hasMoney && <p>
-      {wallpaperApps().length === 1 ? (
-        <>{moneyAppNames} are money apps and store different data from {wallpaperNames}.</>
-      ) : (
-        <>
-          {wallpaperNames} collect the same categories of personal data, and differ mainly in the
-          content they offer. {moneyAppNames} are money apps and store different data.
-        </>
-      )}
-    </p>}
     {APPS.map((app) => (
       <div class="doc-card">
         <p class="doc-card-title">{app.name}</p>
-        {app.legal ? (
-          <p>
-            Google account info from sign-in (name and email), your display name, content you
-            submitted for review, in-app preferences, subscription and referral status, and
-            analytics &amp; advertising identifiers.
-          </p>
-        ) : (
-          <p>
-            Phone number and name from Truecaller when provided, device details
-            (maker and model, Android version, app version, language and a hashed install id),
-            masked copies of the bank messages it recognised (shared from sign-in), subscription
-            records, and analytics &amp; advertising identifiers. Your bank messages and payment
-            history stay on your phone.
-          </p>
-        )}
+        <p>
+          Google account info from sign-in (name and email), your display name, content you
+          submitted for review, in-app preferences, subscription and referral status, and
+          analytics &amp; advertising identifiers.
+        </p>
       </div>
     ))}
   </section>

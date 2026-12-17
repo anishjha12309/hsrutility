@@ -19,7 +19,7 @@ import { organizationSchema, websiteSchema, breadcrumbSchema, webPageSchema } fr
  * (12 months of payments or ₹1,000) and Mumbai jurisdiction are substantive, not
  * wording to change for rhythm.
  */
-// Wallpaper apps only: an app without `legal` (Daily Passbook) has its own page under
+// Wallpaper apps only: an app without `legal` has its own page under
 // src/pages/<slug>/, and this template's wording would be wrong for it.
 export function getStaticPaths() {
   return wallpaperApps().map((app) => ({ params: { app: app.slug }, props: { app } }));

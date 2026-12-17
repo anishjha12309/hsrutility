@@ -7,8 +7,7 @@
  * Play review requires the legal identity and reachable contact on policy pages.
  *
  * Verify features in the app repos before adding claims such as saved favourites.
- * For Daily Passbook marketing use the full release description in
- * ~/DailyPassbook/docs/play-store/03-listing-text.md. Keep policy text app-specific.
+ * AutoPay Tracker and Daily Passbook live in the passbookapps repo, at passbookapps.co.
  */
 
 export const SITE_URL = 'https://hsrutility.com';
@@ -172,11 +171,7 @@ export interface LegalFacts {
    Keep shared prices here so pages agree. Check Arul's Worker payment routes and
    PhonePe mandate, not database seed prices. A first-time subscriber gets the
    auto-reversed ₹2 PENNY_DROP and a one-day trial. A returning subscriber pays the
-   full amount as a TRANSACTION with no trial.
-
-   Daily Passbook uses the same figures: an auto-reversed ₹2 one-day UPI AutoPay
-   trial and ₹199 monthly on a PhonePe mandate capped at ₹199. Use app-specific
-   constants if its pricing diverges. */
+   full amount as a TRANSACTION with no trial. */
 
 export const MONTHLY_PRICE = '₹199';
 export const TRIAL_DAYS = 1;
@@ -187,7 +182,6 @@ export const TRIAL_DAYS = 1;
 export const MANDATE_VERIFY_AMOUNT = '₹2';
 
 export const PAYMENT_PROVIDER = 'PhonePe';
-export const SHARED_MESSAGE_RETENTION_DAYS = 90;
 
 /**
  * The freemium line, worded identically wherever it appears.
@@ -350,149 +344,15 @@ export const ARUL: AppFact = {
 };
 
 
-const passbookFeatures = {
-  passbook: {
-    title: 'One passbook',
-    body: 'Every debit and credit from your bank messages, grouped by account, with search and dates. Nothing to type in.',
-  },
-  voice: {
-    title: 'Hear every debit and credit',
-    body: 'Each debit or credit is announced as it happens, in your chosen voice language. It works even when your phone is on Do Not Disturb, and you can turn it off.',
-  },
-  export: {
-    title: 'Export your passbook',
-    body: 'Share your passbook as a PDF file whenever you need it.',
-  },
-  languages: {
-    title: 'Ten languages',
-    body: 'English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Punjabi.',
-  },
-  privacy: {
-    title: 'Your history stays on your phone',
-    body: 'Reading, parsing and your payment history stay on your phone, and the app has no ads. Personal messages are ignored, and one-time passcode messages are never sent.',
-  },
-};
-
-export const DAILYPASSBOOK: AppFact = {
-  slug: 'dailypassbook',
-  name: 'AutoPay Tracker',
-  category: 'Money management',
-  applicationCategory: 'FinanceApplication',
-  packageId: 'app.awaazpay.android',
-  // Every word below comes from the Play listing's full description. It is
-  // SMS-based money management: never call it an "SMS reader", "SMS alerts" or
-  // "text to voice" (Play's SMS policy). The release build hides the widget,
-  // summaries, categories, backup and Alert Reliability — do not mention them.
-  tagline: 'Your money, tracked without typing',
-  description:
-    'AutoPay Tracker is an Android app that builds a passbook of your bank debits and credits from the transaction messages on your phone, tracks your UPI autopays and EMIs, and reminds you before each one is due.',
-  status: 'live',
-  statusLabel: 'Live on Google Play',
-  playUrl: 'https://play.google.com/store/apps/details?id=app.awaazpay.android',
-  icon: 'dailypassbook.png',
-  iconAlt:
-    'AutoPay Tracker app icon — a white chat bubble with a green rupee sign, sound waves and a calendar check, on green',
-  hue: '38 198 218',
-  featuresHeading: 'Every payment, accounted for.',
-  chips: ['10 languages', 'No ads', 'History stays on your phone'],
-  features: [
-    passbookFeatures.passbook,
-    {
-      title: 'Autopays and EMIs',
-      body: 'Your UPI autopay mandates, EMIs and subscriptions in one place, each with its due date.',
-    },
-    {
-      title: 'Reminders before every due date',
-      body: 'Alerts before autopay, EMI and bill due dates, including the reminder messages your bank sends — so a payment never surprises you.',
-    },
-    passbookFeatures.voice,
-    passbookFeatures.export,
-    passbookFeatures.languages,
-    passbookFeatures.privacy,
-  ],
-  pricing: {
-    heading: 'A plan, from day one',
-    body: `A plan is required to use the app, and you sign in with Truecaller or your phone number. Start with a ${TRIAL_DAYS}-day trial for ${MANDATE_VERIFY_AMOUNT} — the ${MANDATE_VERIFY_AMOUNT} is refunded — then ${MONTHLY_PRICE} a month by UPI AutoPay through ${PAYMENT_PROVIDER}. Cancel any time in the app.`,
-  },
-  deletePath: 'Settings → Need Help → Delete Account',
-  cancelPath: 'Settings → Premium → Cancel Plan',
-  ogImage: '/dailypassbook-og.png',
-  shots: [
-    {
-      file: 'dailypassbook-passbook',
-      caption: 'One passbook',
-      alt: 'AutoPay Tracker screenshot: "A passbook that fills itself — Every debit and credit from your bank messages, by account", showing the Passbook screen with total credits and debits, account cards and a list of transactions.',
-    },
-    {
-      file: 'dailypassbook-autopays',
-      caption: 'All your autopays',
-      alt: 'AutoPay Tracker screenshot: "All your AutoPays in one place — UPI mandates and subscriptions with due dates", showing the Your Autopays screen with voice settings, a monthly total, an upcoming-payments banner and each autopay with its due date.',
-    },
-    {
-      file: 'dailypassbook-transaction',
-      caption: 'Full details',
-      alt: 'AutoPay Tracker screenshot: "Every detail, one tap away — Amount, reference and date for each payment", showing a Transaction Details dialog over the passbook.',
-    },
-    {
-      file: 'dailypassbook-upcoming',
-      caption: 'Reminders before dues',
-      alt: 'AutoPay Tracker screenshot: "Reminded before every due date — No AutoPay, EMI or bill catches you off guard", showing the Upcoming Payments screen with a total, due dates, days left, and Dismiss and Mark Paid buttons.',
-    },
-    {
-      file: 'dailypassbook-voice',
-      caption: 'Spoken alerts',
-      alt: 'AutoPay Tracker screenshot: "Hear your money move — Each debit and credit spoken in your language", showing the Voice settings sheet with switches for credit, debit and upcoming-payment announcements and a voice language picker.',
-    },
-    {
-      file: 'dailypassbook-languages',
-      caption: '10 languages',
-      alt: 'AutoPay Tracker screenshot: "In your own language — The app and its voice in 10 Indian languages", showing the Select Language sheet with English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Punjabi.',
-    },
-  ],
-};
-
-const passbookCloneSlug = 'alertpassbook';
-const passbookCloneName = 'Daily Passbook';
-const passbookClonePackageId = 'com.hsrutility.alertpassbook';
-
-export const PASSBOOK_CLONE: AppFact = {
-  slug: passbookCloneSlug,
-  name: passbookCloneName,
-  category: DAILYPASSBOOK.category,
-  applicationCategory: DAILYPASSBOOK.applicationCategory,
-  packageId: passbookClonePackageId,
-  tagline: DAILYPASSBOOK.tagline,
-  description: `${passbookCloneName} is an Android app that builds a passbook of your bank debits and credits from the transaction messages on your phone, and can announce each debit or credit in your chosen voice language.`,
-  status: 'live',
-  statusLabel: 'Live on Google Play',
-  playUrl: `https://play.google.com/store/apps/details?id=${passbookClonePackageId}`,
-  icon: `${passbookCloneSlug}.png`,
-  iconAlt: `${passbookCloneName} app icon — a white passbook with a cyan rupee sign, bookmark and sound waves, on navy`,
-  hue: DAILYPASSBOOK.hue,
-  featuresHeading: DAILYPASSBOOK.featuresHeading,
-  chips: DAILYPASSBOOK.chips,
-  features: Object.values(passbookFeatures),
-  pricing: DAILYPASSBOOK.pricing,
-  deletePath: DAILYPASSBOOK.deletePath,
-  cancelPath: DAILYPASSBOOK.cancelPath,
-  // The existing app's promotional art depicts its own branding and features.
-  shots: [],
-  ogImage: false,
-};
-
-export const ALL_APPS: AppFact[] = [ARUL, DAILYPASSBOOK, PASSBOOK_CLONE];
+export const ALL_APPS: AppFact[] = [ARUL];
 
 /** The apps the built site shows. */
 export const APPS: AppFact[] = ALL_APPS.filter((a) => !a.hidden);
 
-/** False while every money app is hidden, so studio copy drops money-app lines. */
-export const HAS_MONEY_APPS = APPS.some((a) => a.legal === undefined);
-
 /** Canonical descriptor. Reused verbatim in copy and schema — entity resolution
  *  rewards exact repetition, and it keeps the two from drifting. */
-export const ORG_DESCRIPTION = HAS_MONEY_APPS
-  ? 'HSR Utility is an indie Android studio making wallpaper, ringtone and money-management apps for specific audiences.'
-  : 'HSR Utility is an indie Android studio making wallpaper and ringtone apps for specific audiences.';
+export const ORG_DESCRIPTION =
+  'HSR Utility is an indie Android studio making wallpaper and ringtone apps for specific audiences.';
 
 /* ── Copy helpers ─────────────────────────────────────────────────────────────
    Everything that would otherwise bake the app count into a sentence. */
@@ -524,9 +384,6 @@ export const upcomingApps = () => APPS.filter((a) => a.status === 'coming-soon')
 /** The apps that render through the shared wallpaper legal templates in src/pages/[app]/. */
 export const wallpaperApps = (): WallpaperApp[] =>
   APPS.filter((a): a is WallpaperApp => a.legal !== undefined);
-
-/** The apps that do not — each writes its own legal pages under src/pages/<slug>/. */
-export const otherApps = () => APPS.filter((a) => a.legal === undefined);
 
 /** Joins app names as a disjunction. */
 export const appNamesOr = (apps: AppFact[] = APPS) =>

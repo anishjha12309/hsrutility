@@ -1,6 +1,6 @@
 # AGENTS.md — HSR Utility
 
-Astro 5 static site for `hsrutility.com`. The app registry lists Arul, AutoPay Tracker and Daily Passbook (formerly AlertPassbook) as released.
+Astro 5 static site for `hsrutility.com`. The app registry lists Arul as the only app. AutoPay Tracker and Daily Passbook live at `passbookapps.co`, in the passbookapps repo.
 
 ## Development and release
 
