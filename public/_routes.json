@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "include": [
+    "/dailypassbook", "/dailypassbook/*",
+    "/alertpassbook", "/alertpassbook/*",
+    "/alertpaisa", "/alertpaisa/*",
+    "/awaazpay", "/awaazpay/*"
+  ],
+  "exclude": []
+}
