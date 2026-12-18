@@ -146,6 +146,12 @@ const retention = [
     label: 'One-off trial marker',
     note: 'A one-way hash of your Google account ID, so the one-trial-per-person limit survives deleting and re-registering. No name, no email, nothing reversible or contactable.',
   },
+  {
+    // Survives deletion: the app backend's payment ledger, pruned after 6 years.
+    period: '6 years',
+    label: 'Payment records',
+    note: 'Your subscription and payment history (dates, amounts, PhonePe order and mandate IDs) and a one-way hash of your email. We keep these after deletion to answer payment disputes and meet tax-record law. No name, UPI ID or bank details.',
+  },
 ];
 
 const rights = [

@@ -58,7 +58,7 @@ const emailSteps = [
 const deleted = [
   'Your account — the Google name and email from sign-in, and your display name',
   'Your referral code and records, and any premium reward days',
-  'Your subscription record, and the UPI Autopay mandate, which is cancelled',
+  'The UPI Autopay mandate, which is cancelled',
   'Any submission of yours not yet published',
   'The analytics and advertising identifiers linked to your account on that device',
   'All cached app data, once you uninstall',
@@ -75,6 +75,12 @@ const retained = [
     label: 'One-off trial marker',
     period: 'Indefinite',
     note: 'A one-way hash of your Google account ID, so the one-trial-per-person limit survives deleting and re-registering. No name, no email, nothing reversible.',
+  },
+  {
+    // Survives deletion: the app backend's payment ledger, pruned after 6 years.
+    label: 'Payment records',
+    period: '6 years',
+    note: 'Your subscription and payment history (dates, amounts, PhonePe order and mandate IDs) and a one-way hash of your email. We keep these after deletion to answer payment disputes and meet tax-record law. No name, UPI ID or bank details.',
   },
   {
     label: 'Aggregated analytics',
